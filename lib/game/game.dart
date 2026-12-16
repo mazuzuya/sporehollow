@@ -310,7 +310,10 @@ class Game extends ChangeNotifier implements CombatHooks {
       final sp = enc.spawns[i % enc.spawns.length];
       spawnEnemy(state, list[i], sp[0], sp[1]);
     }
-    if (enc.lock) banner('Gelombang ${enc.wave + 1}');
+    if (enc.lock) {
+      banner('Gelombang ${enc.wave + 1}');
+      sound('wave');
+    }
   }
 
   void _updateEncounter(double dt) {
@@ -401,7 +404,7 @@ class Game extends ChangeNotifier implements CombatHooks {
         p.dew = 2;
         p.charges = 3;
         pr.checkpoint = Checkpoint(state.area!, p.x, p.y);
-        sound('heal');
+        sound('checkpoint');
         toast(o.t == 'bench' ? 'Bangku Teduh · HP pulih · tersimpan' : 'Checkpoint · HP pulih · tersimpan');
         persist();
         break;
@@ -470,6 +473,7 @@ class Game extends ChangeNotifier implements CombatHooks {
         return;
       }
       o.pulled = true;
+      sound('lever');
       bool all = true;
       for (final r in rings) {
         r.ok = r.v == r.want;
@@ -622,6 +626,7 @@ class Game extends ChangeNotifier implements CombatHooks {
         addFx(state, 'hit', o.x, o.y - 0.5, 0.8);
         if (o.hp! <= 0) {
           o.broken = true;
+          sound('pod_break');
           addFx(state, 'clap', o.x, o.y - 0.4, 1.4);
           state.run.pod = true;
           _checkTraining();
@@ -640,6 +645,7 @@ class Game extends ChangeNotifier implements CombatHooks {
     pr.flags['lift'] = true;
     if (!pr.caps.contains('daun')) pr.caps.add('daun');
     _spawnAfter('capDaun', 'A09');
+    sound('victory');
     persist();
     state.goal = _goalText();
     queueScreen('victory');
@@ -676,6 +682,7 @@ class Game extends ChangeNotifier implements CombatHooks {
           o.timer = 3;
           o.burst = 0.8;
           addFx(state, 'clap', o.x, o.y - 0.3, 1.6);
+          sound('spray');
           if (_hypot(p.x - o.x, (p.y - o.y) * 2.3) < 1.5 && p.z < 0.4) {
             if (p.iframes > 0 && p.act == 'dodge') {
               state.run.dodged = true;
@@ -729,6 +736,27 @@ class Game extends ChangeNotifier implements CombatHooks {
     state.targetOk = t != null ? (t.isDoor ? isDoorUsable(state, t) : true) : false;
   }
 
+  // ---------- bgm ----------
+  /// Picks the music for the current moment: title/select → title; boss fight
+  /// → boss; locked arena wave → battle; otherwise explore.
+  String? _bgmFor() {
+    final s = state;
+    if (!s.loaded || s.world == null) return 'bgm_title';
+    final scr = s.screen;
+    if (scr == 'title' || scr == 'select') return 'bgm_title';
+    if (scr == 'dead') return null;
+    final w = s.w;
+    if (w.boss?.active ?? false) return 'bgm_boss';
+    final enc = w.encounter;
+    if (enc != null && enc.active && enc.lock) return 'bgm_battle';
+    return 'bgm_explore';
+  }
+
+  void _syncBgm() {
+    audio.ducked = const {'pause', 'journal', 'trial', 'kuncup'}.contains(state.screen);
+    audio.playBgm(_bgmFor());
+  }
+
   // ---------- loop ----------
   void update(double dt) {
     final s = state;
@@ -736,6 +764,7 @@ class Game extends ChangeNotifier implements CombatHooks {
     if (s.banner != null) s.banner!.t -= dt;
     if (s.toast != null) s.toast!.t -= dt;
     s.fxShake = math.max(0, s.fxShake - dt);
+    _syncBgm();
     if (s.fade > 0 && s.trans == null) s.fade = math.max(0, s.fade - dt * 3);
     if (s.world == null || kPausing.contains(s.screen)) {
       notifyListeners();
@@ -776,7 +805,11 @@ class Game extends ChangeNotifier implements CombatHooks {
 
   // ---------- UI actions ----------
   void uiAction(String act, [dynamic arg]) {
-    sound('click');
+    sound(switch (act) {
+      'newgame' || 'continue' || 'confirmseed' || 'evonow' || 'respawn' || 'checkpoint' => 'confirm',
+      'resume' || 'title' || 'totitle' || 'leavetrial' || 'evolater' || 'delete' => 'back',
+      _ => 'click',
+    });
     switch (act) {
       case 'opentrial':
         _openTrial();
@@ -933,7 +966,10 @@ class Game extends ChangeNotifier implements CombatHooks {
   }
 
   void openPause() {
-    if (!kPausing.contains(state.screen) && state.world != null) openScreen('pause');
+    if (!kPausing.contains(state.screen) && state.world != null) {
+      sound('pause');
+      openScreen('pause');
+    }
   }
 
   void openJournal() {

@@ -142,6 +142,7 @@ class Player implements Body {
   bool moving = false;
   double animT = 0;
   double evolveT = 0;
+  double stepT = 0;
   List<double>? jumpTo;
   List<double>? jumpFrom;
   int jumpLayer = 0;

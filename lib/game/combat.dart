@@ -84,6 +84,7 @@ bool damagePlayer(GameState state, double amount, double fromX, double fromY, Co
   if (p.hp <= 0) {
     p.dead = true;
     p.deadT = 0;
+    hooks.sound('player_die');
     hooks.haptic([40, 60, 40]);
   }
   return true;
@@ -97,7 +98,7 @@ bool _damageEnemy(GameState state, Enemy e, double amount, double fromX, double 
     if (_sign(ax) == e.face && ax.abs() > (fromY - e.y).abs() * 0.6) {
       floater(state, e.x, e.y - 1.1, 'Tertahan', 0xFFD8E6FF);
       addFx(state, 'hit', e.x + e.face * 0.4, e.y - 0.5, 0.6);
-      hooks.sound('click');
+      hooks.sound('block');
       return false;
     }
   }
@@ -122,6 +123,7 @@ bool _damageEnemy(GameState state, Enemy e, double amount, double fromX, double 
     e.st = 'dead';
     e.t = 0.5;
     addFx(state, 'clap', e.x, e.y - 0.3, 1.2);
+    hooks.sound('enemy_die');
     hooks.haptic([20]);
   }
   return true;
@@ -132,7 +134,7 @@ bool _damageBoss(GameState state, Boss b, double amount, CombatHooks hooks) {
   if (!b.open) {
     floater(state, b.x, b.y - 2.6, 'Inti tertutup', 0xFFD8E6FF);
     addFx(state, 'hit', b.x, b.y - 1.4, 0.6);
-    hooks.sound('click');
+    hooks.sound('block');
     return false;
   }
   b.hp -= amount;
@@ -312,6 +314,13 @@ void updatePlayer(GameState state, double dt, CombatHooks hooks) {
       p.y += my * speed * dt;
       _setFacing(p, mx, my);
       p.moving = true;
+      p.stepT -= dt;
+      if (p.stepT <= 0) {
+        p.stepT = 0.34;
+        hooks.sound('footstep');
+      }
+    } else {
+      p.stepT = 0;
     }
   }
   if (wasMoving != p.moving) p.animT = 0;
@@ -348,7 +357,7 @@ void _startAttack(GameState state, CombatHooks hooks) {
   p.comboStep = p.combo;
   p.combo = (p.combo + 1) % 3;
   p.comboT = 0.7;
-  hooks.sound('clap', p.comboStep);
+  hooks.sound('attack', p.comboStep);
   addFx(state, 'clap', p.x + p.dx * 0.9, p.y + p.dy * 0.9, 0.75 + p.comboStep * 0.15, 0.5);
 }
 
@@ -597,7 +606,7 @@ void startBoss(GameState state, CombatHooks hooks) {
   b.hazards = [];
   b.animT = 0;
   b.activeLever = null;
-  hooks.sound('boss');
+  hooks.sound('boss_roar');
   hooks.banner('Penjaga Ranting');
 }
 
@@ -627,6 +636,7 @@ void updateBoss(GameState state, double dt, CombatHooks hooks) {
       if (hit && p.layer == 0 && p.z < 0.5) damagePlayer(state, h.dmg, h.x ?? b.x, h.y ?? b.y, hooks);
       addFx(state, 'dust', h.x ?? b.x, h.y ?? (b.y + 1.5), h.kind == 'sweep' ? 1.8 : 1);
       hooks.shake(0.15);
+      hooks.sound('boss_slam');
     }
     if (h.struck) h.fade -= dt;
   }
@@ -637,7 +647,7 @@ void updateBoss(GameState state, double dt, CombatHooks hooks) {
       b.st = 'dead';
       b.t = 1.6;
       b.hazards = [];
-      hooks.sound('solve');
+      hooks.sound('enemy_die');
       hooks.haptic([30, 50, 30, 50, 60]);
     }
     b.t -= dt;
@@ -646,6 +656,7 @@ void updateBoss(GameState state, double dt, CombatHooks hooks) {
   }
   if (b.phase == 1 && b.hp <= b.maxHp * 0.55) {
     b.phase = 2;
+    hooks.sound('boss_phase');
     hooks.banner('Fase kedua');
   }
 
@@ -705,7 +716,7 @@ void openBoss(GameState state, CombatHooks hooks) {
   b.st = 'stunned';
   b.hazards = [];
   b.activeLever = null;
-  hooks.sound('door');
+  hooks.sound('lever');
   hooks.banner('Inti terbuka! Serang!');
 }
 

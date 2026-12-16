@@ -27,6 +27,8 @@ flutter:
     - assets/images/
     - assets/json/
     - assets/json/frames/
+    - assets/audio/sfx/
+    - assets/audio/bgm/
 
 flutter_launcher_icons:
   android: "launcher_icon"
