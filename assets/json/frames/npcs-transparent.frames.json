@@ -1,0 +1,68 @@
+{
+  "image": "/generated-assets/npcs-transparent.webp",
+  "grid": {
+    "cols": 3,
+    "rows": 1,
+    "frameWidth": 384,
+    "frameHeight": 384
+  },
+  "frames": [
+    {
+      "name": "nenek_tudung",
+      "source": {
+        "x": 56,
+        "y": 56,
+        "w": 384,
+        "h": 384
+      },
+      "content": {
+        "x": 37,
+        "y": 62,
+        "w": 423,
+        "h": 400
+      },
+      "anchor": {
+        "x": 249,
+        "y": 461
+      }
+    },
+    {
+      "name": "dewy",
+      "source": {
+        "x": 504,
+        "y": 56,
+        "w": 384,
+        "h": 384
+      },
+      "content": {
+        "x": 536,
+        "y": 65,
+        "w": 317,
+        "h": 395
+      },
+      "anchor": {
+        "x": 695,
+        "y": 459
+      }
+    },
+    {
+      "name": "tika",
+      "source": {
+        "x": 952,
+        "y": 56,
+        "w": 384,
+        "h": 384
+      },
+      "content": {
+        "x": 960,
+        "y": 63,
+        "w": 385,
+        "h": 399
+      },
+      "anchor": {
+        "x": 1153,
+        "y": 461
+      }
+    }
+  ]
+}

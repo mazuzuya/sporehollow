@@ -1,0 +1,497 @@
+{
+  "HUTAN_E0_ATLAS": {
+    "image": "hutan_e0_atlas.webp",
+    "frames": "hutan_e0_atlas.frames.json"
+  },
+  "HUTAN_E1_ATLAS": {
+    "image": "hutan_e1_atlas.webp",
+    "frames": "hutan_e1_atlas.frames.json",
+    "sideAtlasMoves": ["WALK"]
+  },
+  "HUTAN_E2_ATLAS": {
+    "image": "hutan_e2_atlas.webp",
+    "frames": "hutan_e2_atlas.frames.json"
+  },
+  "HUTAN_E3_ATLAS": {
+    "image": "hutan_e3_atlas.webp",
+    "frames": "hutan_e3_atlas.frames.json"
+  },
+  "HUTAN_E4_ATLAS": {
+    "image": "hutan_e4_atlas.webp",
+    "frames": "hutan_e4_atlas.frames.json"
+  },
+  "HUTAN_E5_ATLAS": {
+    "image": "hutan_e5_atlas.webp",
+    "frames": "hutan_e5_atlas.frames.json"
+  },
+  "HUTAN_E6_ATLAS": {
+    "image": "hutan_e6_atlas.webp",
+    "frames": "hutan_e6_atlas.frames.json"
+  },
+  "CABE_E0_ATLAS": {
+    "image": "cabe_e0_atlas.webp",
+    "frames": "cabe_e0_atlas.frames.json"
+  },
+  "CABE_E1_ATLAS": {
+    "image": "cabe_e1_atlas.webp",
+    "frames": "cabe_e1_atlas.frames.json"
+  },
+  "CABE_E2_ATLAS": {
+    "image": "cabe_e2_atlas.webp",
+    "frames": "cabe_e2_atlas.frames.json"
+  },
+  "CABE_E3_ATLAS": {
+    "image": "cabe_e3_atlas.webp",
+    "frames": "cabe_e3_atlas.frames.json"
+  },
+  "CABE_E4_ATLAS": {
+    "image": "cabe_e4_atlas.webp",
+    "frames": "cabe_e4_atlas.frames.json"
+  },
+  "CABE_E5_ATLAS": {
+    "image": "cabe_e5_atlas.webp",
+    "frames": "cabe_e5_atlas.frames.json"
+  },
+  "CABE_E6_ATLAS": {
+    "image": "cabe_e6_atlas.webp",
+    "frames": "cabe_e6_atlas.frames.json"
+  },
+  "JELI_E0_ATLAS": {
+    "image": "jeli_e0_atlas.webp",
+    "frames": "jeli_e0_atlas.frames.json"
+  },
+  "JELI_E1_ATLAS": {
+    "image": "jeli_e1_atlas.webp",
+    "frames": "jeli_e1_atlas.frames.json"
+  },
+  "JELI_E2_ATLAS": {
+    "image": "jeli_e2_atlas.webp",
+    "frames": "jeli_e2_atlas.frames.json"
+  },
+  "JELI_E3_ATLAS": {
+    "image": "jeli_e3_atlas.webp",
+    "frames": "jeli_e3_atlas.frames.json"
+  },
+  "JELI_E4_ATLAS": {
+    "image": "jeli_e4_atlas.webp",
+    "frames": "jeli_e4_atlas.frames.json"
+  },
+  "JELI_E5_ATLAS": {
+    "image": "jeli_e5_atlas.webp",
+    "frames": "jeli_e5_atlas.frames.json"
+  },
+  "JELI_E6_ATLAS": {
+    "image": "jeli_e6_atlas.webp",
+    "frames": "jeli_e6_atlas.frames.json"
+  },
+  "KRISTAL_E0_ATLAS": {
+    "image": "kristal_e0_atlas.webp",
+    "frames": "kristal_e0_atlas.frames.json"
+  },
+  "KRISTAL_E1_ATLAS": {
+    "image": "kristal_e1_atlas.webp",
+    "frames": "kristal_e1_atlas.frames.json"
+  },
+  "KRISTAL_E2_ATLAS": {
+    "image": "kristal_e2_atlas.webp",
+    "frames": "kristal_e2_atlas.frames.json"
+  },
+  "KRISTAL_E3_ATLAS": {
+    "image": "kristal_e3_atlas.webp",
+    "frames": "kristal_e3_atlas.frames.json"
+  },
+  "KRISTAL_E4_ATLAS": {
+    "image": "kristal_e4_atlas.webp",
+    "frames": "kristal_e4_atlas.frames.json"
+  },
+  "KRISTAL_E5_ATLAS": {
+    "image": "kristal_e5_atlas.webp",
+    "frames": "kristal_e5_atlas.frames.json"
+  },
+  "KRISTAL_E6_ATLAS": {
+    "image": "kristal_e6_atlas.webp",
+    "frames": "kristal_e6_atlas.frames.json"
+  },
+  "SALJU_E0_BASE": {
+    "image": "salju_e0_base-transparent.webp"
+  },
+  "SALJU_E1_BASE": {
+    "image": "salju_e1_base-transparent.webp"
+  },
+  "SALJU_E2_BASE": {
+    "image": "salju_e2_base-transparent.webp"
+  },
+  "SALJU_E3_BASE": {
+    "image": "salju_e3_base-transparent.webp"
+  },
+  "SALJU_E4_BASE": {
+    "image": "salju_e4_base-transparent.webp"
+  },
+  "SALJU_E5_BASE": {
+    "image": "salju_e5_base-transparent.webp"
+  },
+  "SALJU_E6_BASE": {
+    "image": "salju_e6_base-transparent.webp"
+  },
+  "SALJU_E0_ATLAS": {
+    "image": "salju_e0_atlas.webp",
+    "frames": "salju_e0_atlas.frames.json"
+  },
+  "SALJU_E1_ATLAS": {
+    "image": "salju_e1_atlas.webp",
+    "frames": "salju_e1_atlas.frames.json"
+  },
+  "SALJU_E2_ATLAS": {
+    "image": "salju_e2_atlas.webp",
+    "frames": "salju_e2_atlas.frames.json"
+  },
+  "SALJU_E3_ATLAS": {
+    "image": "salju_e3_atlas.webp",
+    "frames": "salju_e3_atlas.frames.json"
+  },
+  "SALJU_E4_ATLAS": {
+    "image": "salju_e4_atlas.webp",
+    "frames": "salju_e4_atlas.frames.json"
+  },
+  "SALJU_E5_ATLAS": {
+    "image": "salju_e5_atlas.webp",
+    "frames": "salju_e5_atlas.frames.json"
+  },
+  "SALJU_E6_ATLAS": {
+    "image": "salju_e6_atlas.webp",
+    "frames": "salju_e6_atlas.frames.json"
+  },
+  "JARUM_E0_BASE": {
+    "image": "jarum_e0_base-transparent.webp"
+  },
+  "JARUM_E1_BASE": {
+    "image": "jarum_e1_base-transparent.webp"
+  },
+  "JARUM_E2_BASE": {
+    "image": "jarum_e2_base-transparent.webp"
+  },
+  "JARUM_E3_BASE": {
+    "image": "jarum_e3_base-transparent.webp"
+  },
+  "JARUM_E4_BASE": {
+    "image": "jarum_e4_base-transparent.webp"
+  },
+  "JARUM_E5_BASE": {
+    "image": "jarum_e5_base-transparent.webp"
+  },
+  "JARUM_E6_BASE": {
+    "image": "jarum_e6_base-transparent.webp"
+  },
+  "JARUM_E0_ATLAS": {
+    "image": "jarum_e0_atlas.webp",
+    "frames": "jarum_e0_atlas.frames.json"
+  },
+  "JARUM_E1_ATLAS": {
+    "image": "jarum_e1_atlas.webp",
+    "frames": "jarum_e1_atlas.frames.json"
+  },
+  "JARUM_E2_ATLAS": {
+    "image": "jarum_e2_atlas.webp",
+    "frames": "jarum_e2_atlas.frames.json"
+  },
+  "JARUM_E3_ATLAS": {
+    "image": "jarum_e3_atlas.webp",
+    "frames": "jarum_e3_atlas.frames.json"
+  },
+  "JARUM_E4_ATLAS": {
+    "image": "jarum_e4_atlas.webp",
+    "frames": "jarum_e4_atlas.frames.json"
+  },
+  "JARUM_E5_ATLAS": {
+    "image": "jarum_e5_atlas.webp",
+    "frames": "jarum_e5_atlas.frames.json"
+  },
+  "JARUM_E6_ATLAS": {
+    "image": "jarum_e6_atlas.webp",
+    "frames": "jarum_e6_atlas.frames.json"
+  },
+  "MAGNET_E0_BASE": {
+    "image": "magnet_e0_base-transparent.webp"
+  },
+  "MAGNET_E1_BASE": {
+    "image": "magnet_e1_base-transparent.webp"
+  },
+  "MAGNET_E2_BASE": {
+    "image": "magnet_e2_base-transparent.webp"
+  },
+  "MAGNET_E3_BASE": {
+    "image": "magnet_e3_base-transparent.webp"
+  },
+  "MAGNET_E4_BASE": {
+    "image": "magnet_e4_base-transparent.webp"
+  },
+  "MAGNET_E5_BASE": {
+    "image": "magnet_e5_base-transparent.webp"
+  },
+  "MAGNET_E6_BASE": {
+    "image": "magnet_e6_base-transparent.webp"
+  },
+  "MAGNET_E0_ATLAS": {
+    "image": "magnet_e0_atlas.webp",
+    "frames": "magnet_e0_atlas.frames.json"
+  },
+  "MAGNET_E1_ATLAS": {
+    "image": "magnet_e1_atlas.webp",
+    "frames": "magnet_e1_atlas.frames.json"
+  },
+  "MAGNET_E2_ATLAS": {
+    "image": "magnet_e2_atlas.webp",
+    "frames": "magnet_e2_atlas.frames.json"
+  },
+  "MAGNET_E3_ATLAS": {
+    "image": "magnet_e3_atlas.webp",
+    "frames": "magnet_e3_atlas.frames.json"
+  },
+  "MAGNET_E4_ATLAS": {
+    "image": "magnet_e4_atlas.webp",
+    "frames": "magnet_e4_atlas.frames.json"
+  },
+  "MAGNET_E5_ATLAS": {
+    "image": "magnet_e5_atlas.webp",
+    "frames": "magnet_e5_atlas.frames.json"
+  },
+  "MAGNET_E6_ATLAS": {
+    "image": "magnet_e6_atlas.webp",
+    "frames": "magnet_e6_atlas.frames.json"
+  },
+  "ROTI_E0_BASE": {
+    "image": "roti_e0_base-transparent.webp"
+  },
+  "ROTI_E1_BASE": {
+    "image": "roti_e1_base-transparent.webp"
+  },
+  "ROTI_E2_BASE": {
+    "image": "roti_e2_base-transparent.webp"
+  },
+  "ROTI_E3_BASE": {
+    "image": "roti_e3_base-transparent.webp"
+  },
+  "ROTI_E4_BASE": {
+    "image": "roti_e4_base-transparent.webp"
+  },
+  "ROTI_E5_BASE": {
+    "image": "roti_e5_base-transparent.webp"
+  },
+  "ROTI_E6_BASE": {
+    "image": "roti_e6_base-transparent.webp"
+  },
+  "ROTI_E0_ATLAS": {
+    "image": "roti_e0_atlas.webp",
+    "frames": "roti_e0_atlas.frames.json"
+  },
+  "ROTI_E1_ATLAS": {
+    "image": "roti_e1_atlas.webp",
+    "frames": "roti_e1_atlas.frames.json"
+  },
+  "ROTI_E2_ATLAS": {
+    "image": "roti_e2_atlas.webp",
+    "frames": "roti_e2_atlas.frames.json"
+  },
+  "ROTI_E3_ATLAS": {
+    "image": "roti_e3_atlas.webp",
+    "frames": "roti_e3_atlas.frames.json"
+  },
+  "ROTI_E4_ATLAS": {
+    "image": "roti_e4_atlas.webp",
+    "frames": "roti_e4_atlas.frames.json"
+  },
+  "ROTI_E5_ATLAS": {
+    "image": "roti_e5_atlas.webp",
+    "frames": "roti_e5_atlas.frames.json"
+  },
+  "ROTI_E6_ATLAS": {
+    "image": "roti_e6_atlas.webp",
+    "frames": "roti_e6_atlas.frames.json"
+  },
+  "SENJA_E0_BASE": {
+    "image": "senja_e0_base-transparent.webp"
+  },
+  "SENJA_E1_BASE": {
+    "image": "senja_e1_base-transparent.webp"
+  },
+  "SENJA_E2_BASE": {
+    "image": "senja_e2_base-transparent.webp"
+  },
+  "SENJA_E3_BASE": {
+    "image": "senja_e3_base-transparent.webp"
+  },
+  "SENJA_E4_BASE": {
+    "image": "senja_e4_base-transparent.webp"
+  },
+  "SENJA_E5_BASE": {
+    "image": "senja_e5_base-transparent.webp"
+  },
+  "SENJA_E6_BASE": {
+    "image": "senja_e6_base-transparent.webp"
+  },
+  "SENJA_E0_ATLAS": {
+    "image": "senja_e0_atlas.webp",
+    "frames": "senja_e0_atlas.frames.json"
+  },
+  "SENJA_E1_ATLAS": {
+    "image": "senja_e1_atlas.webp",
+    "frames": "senja_e1_atlas.frames.json"
+  },
+  "SENJA_E2_ATLAS": {
+    "image": "senja_e2_atlas.webp",
+    "frames": "senja_e2_atlas.frames.json"
+  },
+  "SENJA_E3_ATLAS": {
+    "image": "senja_e3_atlas.webp",
+    "frames": "senja_e3_atlas.frames.json"
+  },
+  "SENJA_E4_ATLAS": {
+    "image": "senja_e4_atlas.webp",
+    "frames": "senja_e4_atlas.frames.json"
+  },
+  "SENJA_E5_ATLAS": {
+    "image": "senja_e5_atlas.webp",
+    "frames": "senja_e5_atlas.frames.json"
+  },
+  "SENJA_E6_ATLAS": {
+    "image": "senja_e6_atlas.webp",
+    "frames": "senja_e6_atlas.frames.json"
+  },
+  "MADU_E0_BASE": {
+    "image": "madu_e0_base-transparent.webp"
+  },
+  "MADU_E1_BASE": {
+    "image": "madu_e1_base-transparent.webp"
+  },
+  "MADU_E2_BASE": {
+    "image": "madu_e2_base-transparent.webp"
+  },
+  "MADU_E3_BASE": {
+    "image": "madu_e3_base-transparent.webp"
+  },
+  "MADU_E4_BASE": {
+    "image": "madu_e4_base-transparent.webp"
+  },
+  "MADU_E5_BASE": {
+    "image": "madu_e5_base-transparent.webp"
+  },
+  "MADU_E6_BASE": {
+    "image": "madu_e6_base-transparent.webp"
+  },
+  "MADU_E0_ATLAS": {
+    "image": "madu_e0_atlas.webp",
+    "frames": "madu_e0_atlas.frames.json"
+  },
+  "MADU_E1_ATLAS": {
+    "image": "madu_e1_atlas.webp",
+    "frames": "madu_e1_atlas.frames.json"
+  },
+  "MADU_E2_ATLAS": {
+    "image": "madu_e2_atlas.webp",
+    "frames": "madu_e2_atlas.frames.json"
+  },
+  "MADU_E3_ATLAS": {
+    "image": "madu_e3_atlas.webp",
+    "frames": "madu_e3_atlas.frames.json"
+  },
+  "MADU_E4_ATLAS": {
+    "image": "madu_e4_atlas.webp",
+    "frames": "madu_e4_atlas.frames.json"
+  },
+  "MADU_E5_ATLAS": {
+    "image": "madu_e5_atlas.webp",
+    "frames": "madu_e5_atlas.frames.json"
+  },
+  "MADU_E6_ATLAS": {
+    "image": "madu_e6_atlas.webp",
+    "frames": "madu_e6_atlas.frames.json"
+  },
+  "REGIONAL_PROPS": {
+    "image": "regional_props_atlas.webp",
+    "frames": "regional_props_atlas.frames.json"
+  },
+  "REGIONAL_ICONS": {
+    "image": "regional_icons_atlas.webp",
+    "frames": "regional_icons_atlas.frames.json"
+  },
+  "COSMETICS": {
+    "image": "cosmetics_atlas.webp",
+    "frames": "cosmetics_atlas.frames.json"
+  },
+  "NPC_IDLE": {
+    "image": "npc_idle_atlas.webp",
+    "frames": "npc_idle_atlas.frames.json"
+  },
+  "ENEMY_KUTU": {
+    "image": "enemy_kutu.webp",
+    "frames": "enemy_kutu.frames.json"
+  },
+  "ENEMY_NGENGAT": {
+    "image": "enemy_ngengat.webp",
+    "frames": "enemy_ngengat.frames.json"
+  },
+  "ENEMY_BUNGA": {
+    "image": "enemy_bunga.webp",
+    "frames": "enemy_bunga.frames.json"
+  },
+  "ENEMY_GOLEM": {
+    "image": "enemy_golem.webp",
+    "frames": "enemy_golem.frames.json"
+  },
+  "ENEMY_BAYANG": {
+    "image": "enemy_bayang.webp",
+    "frames": "enemy_bayang.frames.json"
+  },
+  "ENEMY_KUMBANG_EXTRA": {
+    "image": "enemy_kumbang_extra.webp",
+    "frames": "enemy_kumbang_extra.frames.json"
+  },
+  "ENEMY_SIPUT_EXTRA": {
+    "image": "enemy_siput_extra.webp",
+    "frames": "enemy_siput_extra.frames.json"
+  },
+  "BOSS_NAGA_LUMPUR": {
+    "image": "boss_naga_lumpur.webp",
+    "frames": "boss_naga_lumpur.frames.json"
+  },
+  "BOSS_KUMBANG_ARANG": {
+    "image": "boss_kumbang_arang.webp",
+    "frames": "boss_kumbang_arang.frames.json"
+  },
+  "BOSS_LURUH": {
+    "image": "boss_luruh.webp",
+    "frames": "boss_luruh.frames.json"
+  },
+  "BOSS_RANTING_EXTRA": {
+    "image": "boss_ranting_extra.webp",
+    "frames": "boss_ranting_extra.frames.json"
+  },
+  "FX_PUZZLE": {
+    "image": "puzzle_fx_atlas.webp",
+    "frames": "puzzle_fx_atlas.frames.json"
+  },
+  "GROUND_CANOPY": {
+    "image": "ground_canopy.webp"
+  },
+  "GROUND_RIVER": {
+    "image": "ground_river.webp"
+  },
+  "GROUND_EMBER": {
+    "image": "ground_ember.webp"
+  },
+  "GROUND_WITHER": {
+    "image": "ground_wither.webp"
+  },
+  "GROUND_WATER": {
+    "image": "ground_water.webp"
+  },
+  "GROUND_ICE": {
+    "image": "ground_ice.webp"
+  },
+  "GROUND_THORNS": {
+    "image": "ground_thorns.webp"
+  },
+  "GROUND_HEAT": {
+    "image": "ground_heat.webp"
+  }
+}

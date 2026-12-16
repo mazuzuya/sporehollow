@@ -1,0 +1,1292 @@
+{
+  "HUTAN_E1_BASE": {
+    "src": "/generated-assets/hutan_e1_base-transparent.webp",
+    "kind": "image",
+    "label": "Puffcap (Hutan E1) base",
+    "recipe": {
+      "prompt": "Isolate and redraw ONLY the character labeled \"PUFFCAP\" from this lineup sheet as a single game character sprite: the same apricot-peach umbrella cap with frilly gills and wispy glowing threads, cream body with dot eyes, small crescent-moon cheek mark, little leafy feet. Keep its exact design, colours and soft painted storybook rendering. Pose: standing at rest, turned slightly to face RIGHT in a three-quarter view, full body centered, feet at the bottom, no ground shadow. Remove all other characters, labels, text, leaves and the parchment background.",
+      "refs": [
+        "https://cdn.playabl.ai/UserProjects/6a9e670953f9b65c6e24ec56/Projects/6b127b8977be4317c95d1297/ai/uploads/4d50ce7c-35df-4a52-befd-bda04759034f.png"
+      ],
+      "playabl": {
+        "tool": "image_gen_edit",
+        "kind": "sprite",
+        "size": "1024x1024",
+        "removeBackground": true,
+        "assetId": "6b127dfbbd2a004eed5c6468"
+      }
+    }
+  },
+  "HUTAN_E1_WALK": {
+    "src": "/generated-assets/hutan_e1_walk-transparent.webp",
+    "kind": "image",
+    "label": "Puffcap walk",
+    "recipe": {
+      "prompt": "Use case: player character walk cycle for a three-quarter top-down 2.5D forest adventure. Subject: Puffcap, the apricot umbrella-cap mushroom spirit from the base image, exact same design. Style: soft painted storybook rendering, no hard outlines, consistent size and position in every frame. Avoid: ground shadows, text, extra characters, changing cap shape or colours.",
+      "playabl": {
+        "tool": "image_gen",
+        "kind": "sprite_sheet",
+        "animations": [
+          {
+            "name": "walk",
+            "frames": 10,
+            "action": "cute waddle walk facing right: step with front foot (contact 1, body down 1, passing 1, up 2), step with back foot (contact 1, down 1, passing 1, up 2); cap bobs gently and its frilly edge sways, wispy threads trail behind",
+            "loop": true,
+            "fps": 12
+          }
+        ],
+        "facing": "right",
+        "removeBackground": true,
+        "gif": true,
+        "from": {
+          "assetKey": "HUTAN_E1_BASE"
+        },
+        "assetId": "6b127e24957ebb9d8dd3c71c"
+      }
+    }
+  },
+  "HUTAN_E0_BASE": {
+    "src": "/generated-assets/hutan_e0_base-transparent.webp",
+    "kind": "image",
+    "label": "Spore (Hutan E0) base",
+    "recipe": {
+      "prompt": "Isolate and redraw ONLY the character labeled \"SPORE\" from this lineup sheet as a single game character sprite: the tiny round seed-sized body with a mossy top tuft and one curled green sprout, dot eyes, small crescent-moon cheek mark, tiny feet. Keep its exact design, colours and soft painted storybook rendering. Pose: standing at rest, turned slightly to face RIGHT in a three-quarter view, full body centered, feet at the bottom, no ground shadow. Remove all other characters, labels, text, leaves and the parchment background.",
+      "refs": [
+        "https://cdn.playabl.ai/UserProjects/6a9e670953f9b65c6e24ec56/Projects/6b127b8977be4317c95d1297/ai/uploads/4d50ce7c-35df-4a52-befd-bda04759034f.png"
+      ],
+      "playabl": {
+        "tool": "image_gen_edit",
+        "kind": "sprite",
+        "size": "1024x1024",
+        "removeBackground": true,
+        "assetId": "6b127e6277be4317c95d2522"
+      }
+    }
+  },
+  "HUTAN_E2_BASE": {
+    "src": "/generated-assets/hutan_e2_base-transparent.webp",
+    "kind": "image",
+    "label": "Shelfcap (Hutan E2) base",
+    "recipe": {
+      "prompt": "Isolate and redraw ONLY the character labeled \"SHELFCAP\" from this lineup sheet as a single game character sprite: stacked brown bracket-fungus shelf caps with moss tufts, bark-textured cream body, dot eyes, small crescent-moon cheek mark, stubby bark feet. Keep its exact design, colours and soft painted storybook rendering. Pose: standing at rest, turned slightly to face RIGHT in a three-quarter view, full body centered, feet at the bottom, no ground shadow. Remove all other characters, labels, text, leaves and the parchment background.",
+      "refs": [
+        "https://cdn.playabl.ai/UserProjects/6a9e670953f9b65c6e24ec56/Projects/6b127b8977be4317c95d1297/ai/uploads/4d50ce7c-35df-4a52-befd-bda04759034f.png"
+      ],
+      "playabl": {
+        "tool": "image_gen_edit",
+        "kind": "sprite",
+        "size": "1024x1024",
+        "removeBackground": true,
+        "assetId": "6b127e66ece40ac7aa27227b"
+      }
+    }
+  },
+  "HUTAN_E3_BASE": {
+    "src": "/generated-assets/hutan_e3_base-transparent.webp",
+    "kind": "image",
+    "label": "Glowcap (Hutan E3) base",
+    "recipe": {
+      "prompt": "Isolate and redraw ONLY the character labeled \"GLOWCAP\" from this lineup sheet as a single game character sprite: blue bell-shaped cap with pale spots and a curled stalk ending in a glowing drop, softly glowing green gills, cream body, dot eyes, small crescent-moon cheek mark. Keep its exact design, colours and soft painted storybook rendering. Pose: standing at rest, turned slightly to face RIGHT in a three-quarter view, full body centered, feet at the bottom, no ground shadow or glow puddle. Remove all other characters, labels, text, leaves and the parchment background.",
+      "refs": [
+        "https://cdn.playabl.ai/UserProjects/6a9e670953f9b65c6e24ec56/Projects/6b127b8977be4317c95d1297/ai/uploads/4d50ce7c-35df-4a52-befd-bda04759034f.png"
+      ],
+      "playabl": {
+        "tool": "image_gen_edit",
+        "kind": "sprite",
+        "size": "1024x1024",
+        "removeBackground": true,
+        "assetId": "6b127e69957ebb9d8dd3c8dc"
+      }
+    }
+  },
+  "HUTAN_E4_BASE": {
+    "src": "/generated-assets/hutan_e4_base-transparent.webp",
+    "kind": "image",
+    "label": "Windweaver (Hutan E4) base",
+    "recipe": {
+      "prompt": "Isolate and redraw ONLY the character labeled \"WINDWEAVER\" from this lineup sheet as a single game character sprite: wide lilac-and-cream winged cap like flowing fabric with iridescent green veins, feathery cream body, dot eyes, small crescent-moon cheek mark, bark-root feet. Keep its exact design, colours and soft painted storybook rendering. Pose: standing at rest, turned slightly to face RIGHT in a three-quarter view, full body centered, feet at the bottom, no ground shadow, no loose wind swirls or leaves. Remove all other characters, labels, text and the parchment background.",
+      "refs": [
+        "https://cdn.playabl.ai/UserProjects/6a9e670953f9b65c6e24ec56/Projects/6b127b8977be4317c95d1297/ai/uploads/4d50ce7c-35df-4a52-befd-bda04759034f.png"
+      ],
+      "playabl": {
+        "tool": "image_gen_edit",
+        "kind": "sprite",
+        "size": "1024x1024",
+        "removeBackground": true,
+        "assetId": "6b127e6d77be4317c95d2565"
+      }
+    }
+  },
+  "CABE_E1_BASE": {
+    "src": "/generated-assets/cabe_e1_base-transparent.webp",
+    "kind": "image",
+    "label": "Cabe Tunas (Cabe E1) base",
+    "recipe": {
+      "prompt": "Isolate and redraw ONLY the character labeled \"CABE TUNAS\" from this lineup sheet as a single game character sprite: green-to-red pointed chili cap with a curled tip and leaf collar, golden gills, cream body, dot eyes, orange teardrop cheek mark, brown feet. Keep its exact design, colours and soft painted storybook rendering. Pose: standing at rest, turned slightly to face RIGHT in a three-quarter view, full body centered, feet at the bottom, no ground shadow. Remove all other characters, labels, text, leaves and the parchment background.",
+      "refs": [
+        "https://cdn.playabl.ai/UserProjects/6a9e670953f9b65c6e24ec56/Projects/6b127b8977be4317c95d1297/ai/uploads/c765d0ab-4409-4aed-b757-3602f54e2be3.png"
+      ],
+      "playabl": {
+        "tool": "image_gen_edit",
+        "kind": "sprite",
+        "size": "1024x1024",
+        "removeBackground": true,
+        "assetId": "6b127e7c77be4317c95d2614"
+      }
+    }
+  },
+  "CABE_E0_BASE": {
+    "src": "/generated-assets/cabe_e0_base-transparent.webp",
+    "kind": "image",
+    "label": "Bibit Cabe (Cabe E0) base",
+    "recipe": {
+      "prompt": "Isolate and redraw ONLY the character labeled \"BIBIT CABE\" from this lineup sheet as a single game character sprite: small green bud cap with a curled stem, cream body, dot eyes, orange teardrop cheek mark, little brown feet. Keep its exact design, colours and soft painted storybook rendering. Pose: standing at rest, turned slightly to face RIGHT in a three-quarter view, full body centered, feet at the bottom, no ground shadow. Remove all other characters, labels, text, leaves and the parchment background.",
+      "refs": [
+        "https://cdn.playabl.ai/UserProjects/6a9e670953f9b65c6e24ec56/Projects/6b127b8977be4317c95d1297/ai/uploads/c765d0ab-4409-4aed-b757-3602f54e2be3.png"
+      ],
+      "playabl": {
+        "tool": "image_gen_edit",
+        "kind": "sprite",
+        "size": "1024x1024",
+        "removeBackground": true,
+        "assetId": "6b127e79bd2a004eed5c67bc"
+      }
+    }
+  },
+  "CABE_E3_BASE": {
+    "src": "/generated-assets/cabe_e3_base-transparent.webp",
+    "kind": "image",
+    "label": "Cabe Asap (Cabe E3) base",
+    "recipe": {
+      "prompt": "Isolate and redraw ONLY the character labeled \"CABE ASAP\" from this lineup sheet as a single game character sprite: purple-red smoky chili cap with curled tip, leaf collar and golden swirl, golden gills, cream body, dot eyes, orange teardrop cheek mark, brown feet. Keep its exact design, colours and soft painted storybook rendering. Pose: standing at rest, turned slightly to face RIGHT in a three-quarter view, full body centered, feet at the bottom, no ground shadow, no loose smoke wisps. Remove all other characters, labels, text, leaves and the parchment background.",
+      "refs": [
+        "https://cdn.playabl.ai/UserProjects/6a9e670953f9b65c6e24ec56/Projects/6b127b8977be4317c95d1297/ai/uploads/c765d0ab-4409-4aed-b757-3602f54e2be3.png"
+      ],
+      "playabl": {
+        "tool": "image_gen_edit",
+        "kind": "sprite",
+        "size": "1024x1024",
+        "removeBackground": true,
+        "assetId": "6b127e8477be4317c95d265e"
+      }
+    }
+  },
+  "CABE_E4_BASE": {
+    "src": "/generated-assets/cabe_e4_base-transparent.webp",
+    "kind": "image",
+    "label": "Cabe Bara (Cabe E4) base",
+    "recipe": {
+      "prompt": "Isolate and redraw ONLY the character labeled \"CABE BARA\" from this lineup sheet as a single game character sprite: wide red chili cap with glowing ember cracks, curled tips and leaf collar, glowing golden gills, cream body with flame-shaped bark pattern at the bottom, dot eyes, orange teardrop cheek mark, brown feet. Keep its exact design, colours and soft painted storybook rendering. Pose: standing at rest, turned slightly to face RIGHT in a three-quarter view, full body centered, feet at the bottom, no ground shadow. Remove all other characters, labels, text, leaves and the parchment background.",
+      "refs": [
+        "https://cdn.playabl.ai/UserProjects/6a9e670953f9b65c6e24ec56/Projects/6b127b8977be4317c95d1297/ai/uploads/c765d0ab-4409-4aed-b757-3602f54e2be3.png"
+      ],
+      "playabl": {
+        "tool": "image_gen_edit",
+        "kind": "sprite",
+        "size": "1024x1024",
+        "removeBackground": true,
+        "assetId": "6b127e8877be4317c95d267c"
+      }
+    }
+  },
+  "CABE_E5_BASE": {
+    "src": "/generated-assets/cabe_e5_base-transparent.webp",
+    "kind": "image",
+    "label": "Cabe Surya (Cabe E5) base",
+    "recipe": {
+      "prompt": "Isolate and redraw ONLY the character labeled \"CABE SURYA\" from this lineup sheet as a single game character sprite: golden fan-shaped flame cap with red curled flame petals and a sun emblem, glowing golden gills, cream body with flame bark pattern, dot eyes, orange teardrop cheek mark, brown feet. Keep its exact design, colours and soft painted storybook rendering. Pose: standing at rest, turned slightly to face RIGHT in a three-quarter view, full body centered, feet at the bottom, no ground shadow, no loose sparks. Remove all other characters, labels, text, leaves and the parchment background.",
+      "refs": [
+        "https://cdn.playabl.ai/UserProjects/6a9e670953f9b65c6e24ec56/Projects/6b127b8977be4317c95d1297/ai/uploads/c765d0ab-4409-4aed-b757-3602f54e2be3.png"
+      ],
+      "playabl": {
+        "tool": "image_gen_edit",
+        "kind": "sprite",
+        "size": "1024x1024",
+        "removeBackground": true,
+        "assetId": "6b127e8c957ebb9d8dd3c9d0"
+      }
+    }
+  },
+  "HUTAN_E6_BASE": {
+    "src": "/generated-assets/hutan_e6_base-transparent.webp",
+    "kind": "image",
+    "label": "Hollowheart (Hutan E6) base",
+    "recipe": {
+      "prompt": "Isolate and redraw ONLY the character labeled \"HOLLOWHEART\" from this lineup sheet as a single game character sprite: a small tree in mushroom form, wide dark-green mossy cap with vines and little pale shelf mushrooms, glowing golden gills, twisted root trunk body with a glowing heart hollow, dot eyes, small crescent-moon cheek mark, sprawling root feet. Keep its exact design, colours and soft painted storybook rendering. Pose: standing at rest, turned slightly to face RIGHT in a three-quarter view, full body centered, feet at the bottom, no ground shadow. Remove all other characters, labels, text and the parchment background.",
+      "refs": [
+        "https://cdn.playabl.ai/UserProjects/6a9e670953f9b65c6e24ec56/Projects/6b127b8977be4317c95d1297/ai/uploads/4d50ce7c-35df-4a52-befd-bda04759034f.png"
+      ],
+      "playabl": {
+        "tool": "image_gen_edit",
+        "kind": "sprite",
+        "size": "1024x1024",
+        "removeBackground": true,
+        "assetId": "6b127e75bd2a004eed5c67a3"
+      }
+    }
+  },
+  "CABE_E6_BASE": {
+    "src": "/generated-assets/cabe_e6_base-transparent.webp",
+    "kind": "image",
+    "label": "Cabe Vulkan (Cabe E6) base",
+    "recipe": {
+      "prompt": "Isolate and redraw ONLY the character labeled \"CABE VULKAN\" from this lineup sheet as a single game character sprite: huge dark-red chili cap with glowing lava veins, many curled flame tips, leaf collar and flame emblem, glowing golden gills, cream body with flame bark pattern, dot eyes, orange teardrop cheek mark, brown feet. Keep its exact design, colours and soft painted storybook rendering. Pose: standing at rest, turned slightly to face RIGHT in a three-quarter view, full body centered, feet at the bottom, no ground shadow, no loose sparks or rings. Remove all other characters, labels, text, leaves and the parchment background.",
+      "refs": [
+        "https://cdn.playabl.ai/UserProjects/6a9e670953f9b65c6e24ec56/Projects/6b127b8977be4317c95d1297/ai/uploads/c765d0ab-4409-4aed-b757-3602f54e2be3.png"
+      ],
+      "playabl": {
+        "tool": "image_gen_edit",
+        "kind": "sprite",
+        "size": "1024x1024",
+        "removeBackground": true,
+        "assetId": "6b127e90957ebb9d8dd3c9e8"
+      }
+    }
+  },
+  "CABE_E2_BASE": {
+    "src": "/generated-assets/cabe_e2_base-transparent.webp",
+    "kind": "image",
+    "label": "Cabe Pijar (Cabe E2) base",
+    "recipe": {
+      "prompt": "Isolate and redraw ONLY the character labeled \"CABE PIJAR\" from this lineup sheet as a single game character sprite: bright glossy red chili cap with a long curled tip, leaf collar and a golden swirl mark, golden gills, cream body, dot eyes, orange teardrop cheek mark, brown feet. Keep its exact design, colours and soft painted storybook rendering. Pose: standing at rest, turned slightly to face RIGHT in a three-quarter view, full body centered, feet at the bottom, no ground shadow. Remove all other characters, labels, text, leaves and the parchment background.",
+      "refs": [
+        "https://cdn.playabl.ai/UserProjects/6a9e670953f9b65c6e24ec56/Projects/6b127b8977be4317c95d1297/ai/uploads/c765d0ab-4409-4aed-b757-3602f54e2be3.png"
+      ],
+      "playabl": {
+        "tool": "image_gen_edit",
+        "kind": "sprite",
+        "size": "1024x1024",
+        "removeBackground": true,
+        "assetId": "6b127e8031088f13f1f5fb93"
+      }
+    }
+  },
+  "HUTAN_E5_BASE": {
+    "src": "/generated-assets/hutan_e5_base-transparent.webp",
+    "kind": "image",
+    "label": "Rootweaver (Hutan E5) base",
+    "recipe": {
+      "prompt": "Isolate and redraw ONLY the character labeled \"ROOTWEAVER\" from this lineup sheet as a single game character sprite: arching frame of woven roots with moss and tiny glowing lanterns over stacked brown shelf caps, bark-textured cream body, dot eyes, small crescent-moon cheek mark, root feet. Keep its exact design, colours and soft painted storybook rendering. Pose: standing at rest, turned slightly to face RIGHT in a three-quarter view, full body centered, feet at the bottom, no ground shadow. Remove all other characters, labels, text and the parchment background.",
+      "refs": [
+        "https://cdn.playabl.ai/UserProjects/6a9e670953f9b65c6e24ec56/Projects/6b127b8977be4317c95d1297/ai/uploads/4d50ce7c-35df-4a52-befd-bda04759034f.png"
+      ],
+      "playabl": {
+        "tool": "image_gen_edit",
+        "kind": "sprite",
+        "size": "1024x1024",
+        "removeBackground": true,
+        "assetId": "6b127e71ece40ac7aa2722c1"
+      }
+    }
+  },
+  "JELI_E0_BASE": {
+    "src": "/generated-assets/jeli_e0_base-transparent.webp",
+    "kind": "image",
+    "label": "Bibit Jeli (Jeli E0) base",
+    "recipe": {
+      "prompt": "Isolate and redraw ONLY the character labeled \"BIBIT JELI\" from this lineup sheet as a single game character sprite: tiny translucent teal droplet-shaped jelly cap, cream round body, dot eyes, small bubble cheek mark, stubby legs. Keep its exact design, colours and soft painted storybook rendering. Pose: standing at rest, turned slightly to face RIGHT in a three-quarter view, full body centered, feet at the bottom, no ground shadow. Remove all other characters, labels, text, leaves and the parchment background.",
+      "refs": [
+        "https://cdn.playabl.ai/UserProjects/6a9e670953f9b65c6e24ec56/Projects/6b127b8977be4317c95d1297/ai/uploads/c009627a-c6b7-48b9-80c7-ead04fbcfde3.png"
+      ],
+      "playabl": {
+        "tool": "image_gen_edit",
+        "kind": "sprite",
+        "size": "1024x1024",
+        "removeBackground": true,
+        "backgroundKeyColor": "#ff00ff",
+        "assetId": "6b127ed131088f13f1f5fe01"
+      }
+    }
+  },
+  "JELI_E1_BASE": {
+    "src": "/generated-assets/jeli_e1_base-transparent.webp",
+    "kind": "image",
+    "label": "Jeli Tetes (Jeli E1) base",
+    "recipe": {
+      "prompt": "Isolate and redraw ONLY the character labeled \"JELI TETES\" from this lineup sheet as a single game character sprite: translucent teal flowing curved jelly cap with one bubble, cream body, dot eyes, small bubble cheek mark, stubby legs. Keep its exact design, colours and soft painted storybook rendering. Pose: standing at rest, turned slightly to face RIGHT in a three-quarter view, full body centered, feet at the bottom, no ground shadow. Remove all other characters, labels, text, leaves and the parchment background.",
+      "refs": [
+        "https://cdn.playabl.ai/UserProjects/6a9e670953f9b65c6e24ec56/Projects/6b127b8977be4317c95d1297/ai/uploads/c009627a-c6b7-48b9-80c7-ead04fbcfde3.png"
+      ],
+      "playabl": {
+        "tool": "image_gen_edit",
+        "kind": "sprite",
+        "size": "1024x1024",
+        "removeBackground": true,
+        "backgroundKeyColor": "#ff00ff",
+        "assetId": "6b127ed577be4317c95d2a1f"
+      }
+    }
+  },
+  "JELI_E2_BASE": {
+    "src": "/generated-assets/jeli_e2_base-transparent.webp",
+    "kind": "image",
+    "label": "Jeli Pantul (Jeli E2) base",
+    "recipe": {
+      "prompt": "Isolate and redraw ONLY the character labeled \"JELI PANTUL\" from this lineup sheet as a single game character sprite: wobbly translucent turquoise jelly cap with a row of bubbles along its rim, cream body, dot eyes, small bubble cheek mark, stubby legs. Keep its exact design, colours and soft painted storybook rendering. Pose: standing at rest, turned slightly to face RIGHT in a three-quarter view, full body centered, feet at the bottom, no ground shadow. Remove all other characters, labels, text, leaves and the parchment background.",
+      "refs": [
+        "https://cdn.playabl.ai/UserProjects/6a9e670953f9b65c6e24ec56/Projects/6b127b8977be4317c95d1297/ai/uploads/c009627a-c6b7-48b9-80c7-ead04fbcfde3.png"
+      ],
+      "playabl": {
+        "tool": "image_gen_edit",
+        "kind": "sprite",
+        "size": "1024x1024",
+        "removeBackground": true,
+        "backgroundKeyColor": "#ff00ff",
+        "assetId": "6b127ed8957ebb9d8dd3cc0f"
+      }
+    }
+  },
+  "JELI_E3_BASE": {
+    "src": "/generated-assets/jeli_e3_base-transparent.webp",
+    "kind": "image",
+    "label": "Jeli Gelembung (Jeli E3) base",
+    "recipe": {
+      "prompt": "Isolate and redraw ONLY the character labeled \"JELI GELEMBUNG\" from this lineup sheet as a single game character sprite: clear iridescent lilac-blue dome jelly cap with large bubbles on top, pale gills, cream body, dot eyes, small bubble cheek mark, stubby legs. Keep its exact design, colours and soft painted storybook rendering. Pose: standing at rest, turned slightly to face RIGHT in a three-quarter view, full body centered, feet at the bottom, no ground shadow. Remove all other characters, labels, text, leaves and the parchment background.",
+      "refs": [
+        "https://cdn.playabl.ai/UserProjects/6a9e670953f9b65c6e24ec56/Projects/6b127b8977be4317c95d1297/ai/uploads/c009627a-c6b7-48b9-80c7-ead04fbcfde3.png"
+      ],
+      "playabl": {
+        "tool": "image_gen_edit",
+        "kind": "sprite",
+        "size": "1024x1024",
+        "removeBackground": true,
+        "backgroundKeyColor": "#ff00ff",
+        "assetId": "6b127eddc0e2b4006cd8c686"
+      }
+    }
+  },
+  "JELI_E4_BASE": {
+    "src": "/generated-assets/jeli_e4_base-transparent.webp",
+    "kind": "image",
+    "label": "Jeli Alir (Jeli E4) base",
+    "recipe": {
+      "prompt": "Isolate and redraw ONLY the character labeled \"JELI ALIR\" from this lineup sheet as a single game character sprite: sweeping translucent teal-green jelly cap that flows backward like moving water, pale gills, cream body, dot eyes, small bubble cheek mark, stubby legs. Keep its exact design, colours and soft painted storybook rendering. Pose: standing at rest, turned slightly to face RIGHT in a three-quarter view, full body centered, feet at the bottom, no ground shadow. Remove all other characters, labels, text, leaves and the parchment background.",
+      "refs": [
+        "https://cdn.playabl.ai/UserProjects/6a9e670953f9b65c6e24ec56/Projects/6b127b8977be4317c95d1297/ai/uploads/c009627a-c6b7-48b9-80c7-ead04fbcfde3.png"
+      ],
+      "playabl": {
+        "tool": "image_gen_edit",
+        "kind": "sprite",
+        "size": "1024x1024",
+        "removeBackground": true,
+        "backgroundKeyColor": "#ff00ff",
+        "assetId": "6b127ee1bd2a004eed5c6a99"
+      }
+    }
+  },
+  "KRISTAL_E2_BASE": {
+    "src": "/generated-assets/kristal_e2_base-transparent.webp",
+    "kind": "image",
+    "label": "Kristal Prisma (Kristal E2) base",
+    "recipe": {
+      "prompt": "Isolate and redraw ONLY the character labeled \"KRISTAL PRISMA\" from this lineup sheet as a single game character sprite: cap topped with three tall lilac crystal prisms, pink-lilac gills, cream body, dot eyes, small purple diamond cheek mark, little root feet. Keep its exact design, colours and soft painted storybook rendering. Pose: standing at rest, turned slightly to face RIGHT in a three-quarter view, full body centered, feet at the bottom, no ground shadow. Remove all other characters, labels, text, leaves and the parchment background.",
+      "refs": [
+        "https://cdn.playabl.ai/UserProjects/6a9e670953f9b65c6e24ec56/Projects/6b127b8977be4317c95d1297/ai/uploads/761d790a-8f01-44eb-802f-4a60930ed6ae.png"
+      ],
+      "playabl": {
+        "tool": "image_gen_edit",
+        "kind": "sprite",
+        "size": "1024x1024",
+        "removeBackground": true,
+        "assetId": "6b127ef431088f13f1f5ff4d"
+      }
+    }
+  },
+  "KRISTAL_E1_BASE": {
+    "src": "/generated-assets/kristal_e1_base-transparent.webp",
+    "kind": "image",
+    "label": "Kristal Kilau (Kristal E1) base",
+    "recipe": {
+      "prompt": "Isolate and redraw ONLY the character labeled \"KRISTAL KILAU\" from this lineup sheet as a single game character sprite: low wide faceted lilac crystal cap, pink-lilac gills, cream body, dot eyes, small purple diamond cheek mark, little root feet. Keep its exact design, colours and soft painted storybook rendering. Pose: standing at rest, turned slightly to face RIGHT in a three-quarter view, full body centered, feet at the bottom, no ground shadow. Remove all other characters, labels, text, leaves and the parchment background.",
+      "refs": [
+        "https://cdn.playabl.ai/UserProjects/6a9e670953f9b65c6e24ec56/Projects/6b127b8977be4317c95d1297/ai/uploads/761d790a-8f01-44eb-802f-4a60930ed6ae.png"
+      ],
+      "playabl": {
+        "tool": "image_gen_edit",
+        "kind": "sprite",
+        "size": "1024x1024",
+        "removeBackground": true,
+        "assetId": "6b127ef1ece40ac7aa2726a2"
+      }
+    }
+  },
+  "KRISTAL_E0_BASE": {
+    "src": "/generated-assets/kristal_e0_base-transparent.webp",
+    "kind": "image",
+    "label": "Bibit Kristal (Kristal E0) base",
+    "recipe": {
+      "prompt": "Isolate and redraw ONLY the character labeled \"BIBIT KRISTAL\" from this lineup sheet as a single game character sprite: small pale cream mushroom cap with one amethyst crystal shard on top, cream body, dot eyes, small purple diamond cheek mark, little root feet. Keep its exact design, colours and soft painted storybook rendering. Pose: standing at rest, turned slightly to face RIGHT in a three-quarter view, full body centered, feet at the bottom, no ground shadow. Remove all other characters, labels, text, leaves and the parchment background.",
+      "refs": [
+        "https://cdn.playabl.ai/UserProjects/6a9e670953f9b65c6e24ec56/Projects/6b127b8977be4317c95d1297/ai/uploads/761d790a-8f01-44eb-802f-4a60930ed6ae.png"
+      ],
+      "playabl": {
+        "tool": "image_gen_edit",
+        "kind": "sprite",
+        "size": "1024x1024",
+        "removeBackground": true,
+        "assetId": "6b127eed31088f13f1f5ff11"
+      }
+    }
+  },
+  "KRISTAL_E4_BASE": {
+    "src": "/generated-assets/kristal_e4_base-transparent.webp",
+    "kind": "image",
+    "label": "Kristal Laras (Kristal E4) base",
+    "recipe": {
+      "prompt": "Isolate and redraw ONLY the character labeled \"KRISTAL LARAS\" from this lineup sheet as a single game character sprite: wide cap with a row of tall lilac crystals like a tuning fork comb, pink gills with gold rim, cream body, dot eyes, small purple diamond cheek mark, little root feet. Keep its exact design, colours and soft painted storybook rendering. Pose: standing at rest, turned slightly to face RIGHT in a three-quarter view, full body centered, feet at the bottom, no ground shadow. Remove all other characters, labels, text, leaves and the parchment background.",
+      "refs": [
+        "https://cdn.playabl.ai/UserProjects/6a9e670953f9b65c6e24ec56/Projects/6b127b8977be4317c95d1297/ai/uploads/761d790a-8f01-44eb-802f-4a60930ed6ae.png"
+      ],
+      "playabl": {
+        "tool": "image_gen_edit",
+        "kind": "sprite",
+        "size": "1024x1024",
+        "removeBackground": true,
+        "assetId": "6b127efc957ebb9d8dd3cd38"
+      }
+    }
+  },
+  "JELI_E6_BASE": {
+    "src": "/generated-assets/jeli_e6_base-transparent.webp",
+    "kind": "image",
+    "label": "Jeli Telaga (Jeli E6) base",
+    "recipe": {
+      "prompt": "Isolate and redraw ONLY the character labeled \"JELI TELAGA\" from this lineup sheet as a single game character sprite: huge wide translucent iridescent jelly cap shaped like a pond, with a swirling turquoise pool of water on top, lilac-pink gills, cream body, dot eyes, small bubble cheek mark, stubby legs. Keep its exact design, colours and soft painted storybook rendering. Pose: standing at rest, turned slightly to face RIGHT in a three-quarter view, full body centered, feet at the bottom, no ground shadow, no water ripples on the ground. Remove all other characters, labels, text and the parchment background.",
+      "refs": [
+        "https://cdn.playabl.ai/UserProjects/6a9e670953f9b65c6e24ec56/Projects/6b127b8977be4317c95d1297/ai/uploads/c009627a-c6b7-48b9-80c7-ead04fbcfde3.png"
+      ],
+      "playabl": {
+        "tool": "image_gen_edit",
+        "kind": "sprite",
+        "size": "1024x1024",
+        "removeBackground": true,
+        "backgroundKeyColor": "#ff00ff",
+        "assetId": "6b127ee9957ebb9d8dd3cc89"
+      }
+    }
+  },
+  "KRISTAL_E5_BASE": {
+    "src": "/generated-assets/kristal_e5_base-transparent.webp",
+    "kind": "image",
+    "label": "Kristal Mahkota (Kristal E5) base",
+    "recipe": {
+      "prompt": "Isolate and redraw ONLY the character labeled \"KRISTAL MAHKOTA\" from this lineup sheet as a single game character sprite: crown-shaped cap of pointed amethyst crystals with gold veins, wide pink-lilac gills with gold rim, cream body, dot eyes, small purple diamond cheek mark, little root feet. Keep its exact design, colours and soft painted storybook rendering. Pose: standing at rest, turned slightly to face RIGHT in a three-quarter view, full body centered, feet at the bottom, no ground shadow. Remove all other characters, labels, text, leaves and the parchment background.",
+      "refs": [
+        "https://cdn.playabl.ai/UserProjects/6a9e670953f9b65c6e24ec56/Projects/6b127b8977be4317c95d1297/ai/uploads/761d790a-8f01-44eb-802f-4a60930ed6ae.png"
+      ],
+      "playabl": {
+        "tool": "image_gen_edit",
+        "kind": "sprite",
+        "size": "1024x1024",
+        "removeBackground": true,
+        "assetId": "6b127f00c0e2b4006cd8c770"
+      }
+    }
+  },
+  "KRISTAL_E3_BASE": {
+    "src": "/generated-assets/kristal_e3_base-transparent.webp",
+    "kind": "image",
+    "label": "Kristal Gema (Kristal E3) base",
+    "recipe": {
+      "prompt": "Isolate and redraw ONLY the character labeled \"KRISTAL GEMA\" from this lineup sheet as a single game character sprite: hollow dome cap of faceted purple crystal with golden arc lines inside, purple gills, cream body, dot eyes, small purple diamond cheek mark, little root feet. Keep its exact design, colours and soft painted storybook rendering. Pose: standing at rest, turned slightly to face RIGHT in a three-quarter view, full body centered, feet at the bottom, no ground shadow. Remove all other characters, labels, text, leaves and the parchment background.",
+      "refs": [
+        "https://cdn.playabl.ai/UserProjects/6a9e670953f9b65c6e24ec56/Projects/6b127b8977be4317c95d1297/ai/uploads/761d790a-8f01-44eb-802f-4a60930ed6ae.png"
+      ],
+      "playabl": {
+        "tool": "image_gen_edit",
+        "kind": "sprite",
+        "size": "1024x1024",
+        "removeBackground": true,
+        "assetId": "6b127ef877be4317c95d2b4f"
+      }
+    }
+  },
+  "JELI_E5_BASE": {
+    "src": "/generated-assets/jeli_e5_base-transparent.webp",
+    "kind": "image",
+    "label": "Jeli Ombak (Jeli E5) base",
+    "recipe": {
+      "prompt": "Isolate and redraw ONLY the character labeled \"JELI OMBAK\" from this lineup sheet as a single game character sprite: large translucent blue wave-shaped jelly cap with white pearly foam crests curling over, blue-lilac gills, cream body, dot eyes, small bubble cheek mark, stubby legs. Keep its exact design, colours and soft painted storybook rendering. Pose: standing at rest, turned slightly to face RIGHT in a three-quarter view, full body centered, feet at the bottom, no ground shadow. Remove all other characters, labels, text, leaves and the parchment background.",
+      "refs": [
+        "https://cdn.playabl.ai/UserProjects/6a9e670953f9b65c6e24ec56/Projects/6b127b8977be4317c95d1297/ai/uploads/c009627a-c6b7-48b9-80c7-ead04fbcfde3.png"
+      ],
+      "playabl": {
+        "tool": "image_gen_edit",
+        "kind": "sprite",
+        "size": "1024x1024",
+        "removeBackground": true,
+        "backgroundKeyColor": "#ff00ff",
+        "assetId": "6b127ee531088f13f1f5fec1"
+      }
+    }
+  },
+  "KRISTAL_E6_BASE": {
+    "src": "/generated-assets/kristal_e6_base-transparent.webp",
+    "kind": "image",
+    "label": "Kristal Simfoni (Kristal E6) base",
+    "recipe": {
+      "prompt": "Isolate and redraw ONLY the character labeled \"KRISTAL SIMFONI\" from this lineup sheet as a single game character sprite: huge geode dome cap of purple crystal with gold rim and glowing golden ring arcs and crystal spires inside, wide pink gills, cream body, dot eyes, small purple diamond cheek mark, little root feet. Keep its exact design, colours and soft painted storybook rendering. Pose: standing at rest, turned slightly to face RIGHT in a three-quarter view, full body centered, feet at the bottom, no ground shadow. Remove all other characters, labels, text, leaves and the parchment background.",
+      "refs": [
+        "https://cdn.playabl.ai/UserProjects/6a9e670953f9b65c6e24ec56/Projects/6b127b8977be4317c95d1297/ai/uploads/761d790a-8f01-44eb-802f-4a60930ed6ae.png"
+      ],
+      "playabl": {
+        "tool": "image_gen_edit",
+        "kind": "sprite",
+        "size": "1024x1024",
+        "removeBackground": true,
+        "assetId": "6b127f04ece40ac7aa272748"
+      }
+    }
+  },
+  "GROUND_MOSS": {
+    "src": "/generated-assets/ground_moss.webp",
+    "kind": "image",
+    "label": "Moss ground",
+    "recipe": {
+      "prompt": "Use case: repeating ground of a three-quarter top-down forest diorama adventure. Subject: soft mossy forest floor, short moss and dewy grass with a few tiny pebbles and scattered small leaves, even coverage. Style: soft painted storybook look, warm olive-moss greens with ochre hints. Usage contract: tiles on both axes, seen from above, flat even lighting, no shadows, no vignette, no large standout features, no paths, no objects.",
+      "refs": [
+        "https://cdn.playabl.ai/ai-reference-images/6b127b8977be4317c95d1297/af_1796373841488_s6bcvau.png"
+      ],
+      "playabl": {
+        "tool": "image_gen",
+        "kind": "texture",
+        "removeBackground": false,
+        "assetId": "6b127f7ebd2a004eed5c6f87"
+      }
+    }
+  },
+  "GROUND_STONE": {
+    "src": "/generated-assets/ground_stone.webp",
+    "kind": "image",
+    "label": "Stone dirt ground",
+    "recipe": {
+      "prompt": "Use case: repeating ground for tunnels and arenas in a three-quarter top-down forest diorama adventure. Subject: packed earthy dirt with flat worn stones, patches of moss in the cracks, scattered tiny pebbles, even coverage. Style: soft painted storybook look, warm umber, ochre and muted moss green. Usage contract: tiles on both axes, seen from above, flat even lighting, no shadows, no vignette, no large standout stones, no objects.",
+      "refs": [
+        "https://cdn.playabl.ai/ai-reference-images/6b127b8977be4317c95d1297/af_1796373841488_s6bcvau.png"
+      ],
+      "playabl": {
+        "tool": "image_gen",
+        "kind": "texture",
+        "removeBackground": false,
+        "assetId": "6b127f81bd2a004eed5c6fa0"
+      }
+    }
+  },
+  "WORLD_PROPS": {
+    "src": "/generated-assets/world_props-transparent.webp",
+    "kind": "image",
+    "label": "Forest props",
+    "recipe": {
+      "prompt": "Use case: decoration and boundary props placed on the ground of a three-quarter top-down forest diorama adventure; each prop seen from a slightly elevated three-quarter view with its base at the bottom of the cell. Subject: fern = lush green fern clump; big_mushroom = tall iridescent pale lilac-blue mushroom with thick cream stem; rocks = cluster of three rounded grey mossy stones; stump = cut tree stump with rings and moss; mushroom_cluster = clump of small tan-pink toadstools; tree_trunk = thick gnarled tree trunk base with roots spreading and moss; bush = round leafy dark-green shrub; flowers = clump of small white and yellow wildflowers with leaves; root_wall = chunk of tangled thick brown roots forming a barrier; leaf_pile = small heap of orange autumn leaves. Style: soft painted storybook rendering, no hard outlines, warm moss/ochre palette. Avoid: ground shadows, text, characters.",
+      "refs": [
+        "https://cdn.playabl.ai/ai-reference-images/6b127b8977be4317c95d1297/af_1796373841488_s6bcvau.png"
+      ],
+      "playabl": {
+        "tool": "image_gen",
+        "kind": "atlas",
+        "parts": [
+          "fern",
+          "big_mushroom",
+          "rocks",
+          "stump",
+          "mushroom_cluster",
+          "tree_trunk",
+          "bush",
+          "flowers",
+          "root_wall",
+          "leaf_pile"
+        ],
+        "removeBackground": true,
+        "assetId": "6b127f8777be4317c95d2f3a"
+      }
+    }
+  },
+  "OBJECTS_A": {
+    "src": "/generated-assets/objects_a-transparent.webp",
+    "kind": "image",
+    "label": "Interactive objects A",
+    "recipe": {
+      "prompt": "Use case: interactive objects in a three-quarter top-down forest diorama adventure, each seen from a slightly elevated front three-quarter view, base at the bottom of the cell. Subject: door_closed = round wooden door set in an arch of thick tree roots, closed, with three empty round carved ring sockets stacked vertically and swirling vine carvings; door_open = the same root arch with the door swung open showing a warm glowing passage; lever_off = carved stone block with a wooden lever with brass knob tilted left; lever_on = same lever tilted right with a soft green glow on the stone; chest_closed = small wooden treasure chest with brass bands and a mushroom emblem; chest_open = the same chest open with glowing golden spore dust inside; bench = small rustic wooden bench with moss cushion; kuncup = large closed glowing pink-lilac flower bud on a thick stem with leaves (the change bud); lantern = small mushroom-shaped lantern post glowing warm yellow (checkpoint); push_stone = round heavy mossy boulder; plate = flat round stone pressure plate with a carved leaf symbol, flush with the ground; spore_pod = round bulging green seed pod plant. Style: soft painted storybook rendering, no hard outlines, warm wood, moss and brass palette. Avoid: ground shadows, text, characters.",
+      "refs": [
+        "https://cdn.playabl.ai/ai-reference-images/6b127b8977be4317c95d1297/af_1796373841488_s6bcvau.png"
+      ],
+      "playabl": {
+        "tool": "image_gen",
+        "kind": "atlas",
+        "parts": [
+          "door_closed",
+          "door_open",
+          "lever_off",
+          "lever_on",
+          "chest_closed",
+          "chest_open",
+          "bench",
+          "kuncup",
+          "lantern",
+          "push_stone",
+          "plate",
+          "spore_pod"
+        ],
+        "removeBackground": true,
+        "assetId": "6b127f8ebd2a004eed5c6ff4"
+      }
+    }
+  },
+  "UI_ICONS": {
+    "src": "/generated-assets/ui_icons-transparent.webp",
+    "kind": "image",
+    "label": "HUD icons",
+    "recipe": {
+      "prompt": "Use case: HUD and touch-button icons for a cozy forest adventure, shown 24-48 px on a phone, placed by code on round cream-wood buttons. Subject: heart = plump red heart; charge = small glowing blue spore orb; dew = glossy blue water drop; attack = cream spore puff burst clap shape; dodge = small mushroom silhouette with speed swoosh lines; jump = bold upward arrow over a small ring; skill = glowing four-point sparkle star in teal and gold; interact = open cream paw-like hand; map = folded parchment map; journal = brown leather book with a leaf; pause = two rounded brown bars; lock = small brass padlock. Style: soft painted storybook icons, chunky simple shapes, dark-brown and warm accents, readable when small, centered. Avoid: button backgrounds, circles behind icons, text.",
+      "refs": [
+        "https://cdn.playabl.ai/ai-reference-images/6b127b8977be4317c95d1297/af_1796373841488_s6bcvau.png"
+      ],
+      "playabl": {
+        "tool": "image_gen",
+        "kind": "atlas",
+        "parts": [
+          "heart",
+          "charge",
+          "dew",
+          "attack",
+          "dodge",
+          "jump",
+          "skill",
+          "interact",
+          "map",
+          "journal",
+          "pause",
+          "lock"
+        ],
+        "removeBackground": true,
+        "assetId": "6b127f99957ebb9d8dd3d185"
+      }
+    }
+  },
+  "TITLE_BG": {
+    "src": "/generated-assets/title_bg.webp",
+    "kind": "image",
+    "label": "Title backdrop",
+    "recipe": {
+      "prompt": "Use case: backdrop behind the title and seed-selection screens of a cozy forest mushroom adventure, center will be covered by UI cards. Subject: a miniature diorama forest glade at dusk-gold light, a giant hollow tree stump home with a round door and warm windows (Sarang Tunggul) at the far back, iridescent giant mushrooms and ferns framing the edges, moss floor. Style: soft painted storybook look, parchment cream, moss green and warm amber. Usage contract: shown as-is behind UI; keep the middle and lower half calm and low-detail. Avoid: characters, text, logos, UI.",
+      "refs": [
+        "https://cdn.playabl.ai/ai-reference-images/6b127b8977be4317c95d1297/af_1796373841488_s6bcvau.png"
+      ],
+      "playabl": {
+        "tool": "image_gen",
+        "kind": "backdrop",
+        "size": "1536x1536",
+        "removeBackground": false,
+        "assetId": "6b127f9dc0e2b4006cd8cb95"
+      }
+    }
+  },
+  "OBJECTS_B": {
+    "src": "/generated-assets/objects_b-transparent.webp",
+    "kind": "image",
+    "label": "Interactive objects B",
+    "recipe": {
+      "prompt": "Use case: pickups and puzzle pieces in a three-quarter top-down forest diorama adventure. Subject: dew_drop = glossy clear blue water drop; inti_lumut = glowing green orb of moss with a light inside; cap_daun = round golden-green medallion with an embossed leaf; hook_off = low wooden post with an iron hook and a slack rope; hook_on = same post with the rope pulled taut and a green glow; ring_leaf = round carved wooden disc with a raised leaf symbol; ring_drop = same disc with a water drop symbol; ring_ember = same disc with a flame symbol; bell_leaf = bronze bell hanging from a small wooden frame with a green leaf mark; bell_rain = same bell with a blue raindrop mark; bell_wind = same bell with a pale swirl wind mark; bell_sun = same bell with a yellow sun mark; totem = carved wooden tutorial totem pole with a mushroom face; jump_mark = round glowing ring marker on the ground with an upward mushroom arrow, seen from above at an angle; serbuk = small pile of golden glowing spore dust; memory = small glowing pale-blue butterfly-shaped memory light. Style: soft painted storybook rendering, no hard outlines. Avoid: ground shadows, text, characters.",
+      "refs": [
+        "https://cdn.playabl.ai/ai-reference-images/6b127b8977be4317c95d1297/af_1796373841488_s6bcvau.png"
+      ],
+      "playabl": {
+        "tool": "image_gen",
+        "kind": "atlas",
+        "parts": [
+          "dew_drop",
+          "inti_lumut",
+          "cap_daun",
+          "hook_off",
+          "hook_on",
+          "ring_leaf",
+          "ring_drop",
+          "ring_ember",
+          "bell_leaf",
+          "bell_rain",
+          "bell_wind",
+          "bell_sun",
+          "totem",
+          "jump_mark",
+          "serbuk",
+          "memory"
+        ],
+        "removeBackground": true,
+        "assetId": "6b127f94957ebb9d8dd3d16b"
+      }
+    }
+  },
+  "NPCS": {
+    "src": "/generated-assets/npcs-transparent.webp",
+    "kind": "image",
+    "label": "NPCs",
+    "recipe": {
+      "prompt": "Use case: NPC characters in a three-quarter view forest diorama adventure, standing, feet at the bottom of the cell, turned slightly left. Subject: nenek_tudung = old grandmother mushroom with a wide drooping mossy brown cap, tiny round spectacles, a knitted shawl and a crooked twig walking stick, cream body, kind dot eyes; dewy = small dew-blue mushroom girl with a clear droplet cap and a lily-pad scarf; tika = sturdy orange-capped mushroom gardener with a little glass-shard tool belt. Style: soft painted storybook rendering matching the cute mushroom spirits, cream bodies, dot eyes, no hard outlines. Avoid: ground shadows, text.",
+      "refs": [
+        "https://cdn.playabl.ai/UserProjects/6a9e670953f9b65c6e24ec56/Projects/6b127b8977be4317c95d1297/ai/uploads/4d50ce7c-35df-4a52-befd-bda04759034f.png"
+      ],
+      "playabl": {
+        "tool": "image_gen",
+        "kind": "atlas",
+        "parts": [
+          "nenek_tudung",
+          "dewy",
+          "tika"
+        ],
+        "removeBackground": true,
+        "assetId": "6b127fa2ece40ac7aa272b9f"
+      }
+    }
+  },
+  "FX_COMBAT": {
+    "src": "/generated-assets/fx_combat-transparent.webp",
+    "kind": "image",
+    "label": "Combat effects",
+    "recipe": {
+      "prompt": "Use case: combat and movement effects in a three-quarter view forest diorama adventure, centred in each cell. Style: soft painted storybook look with crisp edges, warm cream, gold and earthy tones. Avoid: text, characters.",
+      "refs": [
+        "https://cdn.playabl.ai/ai-reference-images/6b127b8977be4317c95d1297/af_1796373841488_s6bcvau.png"
+      ],
+      "playabl": {
+        "tool": "image_gen",
+        "kind": "effect_sheet",
+        "animations": [
+          {
+            "name": "clap",
+            "frames": 6,
+            "action": "cream-gold spore dust puff bursts outward from a point (2), billows into a cloud with sparkles (2), disperses (2)",
+            "loop": false,
+            "fps": 18
+          },
+          {
+            "name": "hit",
+            "frames": 5,
+            "action": "star-shaped impact flash with small spore fragments (2), expands (1), fades (2)",
+            "loop": false,
+            "fps": 18
+          },
+          {
+            "name": "dust",
+            "frames": 5,
+            "action": "small puff of earthy dust and leaf bits kicked up (2), drifts and fades (3)",
+            "loop": false,
+            "fps": 14
+          }
+        ],
+        "removeBackground": true,
+        "gif": true,
+        "assetId": "6b127fe977be4317c95d3209"
+      }
+    }
+  },
+  "ENEMY_SIPUT": {
+    "src": "/generated-assets/enemy_siput-transparent.webp",
+    "kind": "image",
+    "label": "Siput Perisai",
+    "recipe": {
+      "prompt": "Use case: enemy in a three-quarter view forest diorama adventure. Subject: Siput Perisai, a chunky grey-green snail with a heavy spiral shell tinged by purple blight, holding a round bark shield in front of its face with its eyestalks peeking over. Style: soft painted storybook rendering, no hard outlines. Avoid: ground shadows, text.",
+      "refs": [
+        "https://cdn.playabl.ai/ai-reference-images/6b127b8977be4317c95d1297/af_1796373841488_s6bcvau.png"
+      ],
+      "playabl": {
+        "tool": "image_gen",
+        "kind": "sprite_sheet",
+        "animations": [
+          {
+            "name": "crawl",
+            "frames": 6,
+            "action": "slow snail crawl: body stretches forward (3), shell follows and body contracts (3)",
+            "fps": 8
+          },
+          {
+            "name": "bash",
+            "frames": 6,
+            "action": "pulls back behind a wooden shield (2), lunges forward shoving the shield (2), settles back (2)",
+            "loop": false,
+            "fps": 12
+          }
+        ],
+        "facing": "right",
+        "removeBackground": true,
+        "gif": true,
+        "stills": {
+          "": "https://cdn.playabl.ai/UserProjects/6a9e670953f9b65c6e24ec56/assets/transient/af_1796374495892_hsbe49l.png"
+        },
+        "assetId": "6b127ffebd2a004eed5c7340"
+      }
+    }
+  },
+  "ENEMY_KUMBANG": {
+    "src": "/generated-assets/enemy_kumbang-transparent.webp",
+    "kind": "image",
+    "label": "Kumbang Karat",
+    "recipe": {
+      "prompt": "Use case: enemy in a three-quarter view forest diorama adventure. Subject: Kumbang Karat, a round rusty-orange metal-shelled beetle with rivets, a brass wind-up key on its back, small horns and grumpy eyes, size of a small mushroom spirit. Style: soft painted storybook rendering, no hard outlines, warm rust and brass palette. Avoid: ground shadows, text.",
+      "refs": [
+        "https://cdn.playabl.ai/ai-reference-images/6b127b8977be4317c95d1297/af_1796373841488_s6bcvau.png"
+      ],
+      "playabl": {
+        "tool": "image_gen",
+        "kind": "sprite_sheet",
+        "animations": [
+          {
+            "name": "walk",
+            "frames": 6,
+            "action": "six-legged scuttle: legs alternate in two tripods (3 frames each), body bobs slightly",
+            "fps": 10
+          },
+          {
+            "name": "windup",
+            "frames": 4,
+            "action": "crouches low and rears back (2), shell rattles and wind-up key spins, ready to dash (2)",
+            "loop": false,
+            "fps": 8
+          },
+          {
+            "name": "charge",
+            "frames": 4,
+            "action": "head-down full-speed dash forward, legs blurring",
+            "fps": 14
+          }
+        ],
+        "facing": "right",
+        "removeBackground": true,
+        "gif": true,
+        "stills": {
+          "": "https://cdn.playabl.ai/UserProjects/6a9e670953f9b65c6e24ec56/assets/transient/af_1796374491905_kqvzu11.png"
+        },
+        "assetId": "6b127ffa77be4317c95d328c"
+      }
+    }
+  },
+  "BOSS_RANTING": {
+    "src": "/generated-assets/boss_ranting-transparent.webp",
+    "kind": "image",
+    "label": "Penjaga Ranting",
+    "recipe": {
+      "prompt": "Use case: boss in a three-quarter view forest diorama adventure, facing the viewer. Subject: Penjaga Ranting, a tall ancient twig-and-bark guardian spirit with a mossy mask face, long branching arms, a hollow chest holding a heart core tainted by creeping purple-black blight, leafy crown. Style: soft painted storybook rendering, no hard outlines, bark brown, moss green, blight purple. Avoid: ground shadows, text.",
+      "refs": [
+        "https://cdn.playabl.ai/ai-reference-images/6b127b8977be4317c95d1297/af_1796373841488_s6bcvau.png"
+      ],
+      "playabl": {
+        "tool": "image_gen",
+        "kind": "sprite_sheet",
+        "animations": [
+          {
+            "name": "idle",
+            "frames": 6,
+            "action": "slow menacing sway, branch arms creak, purple blight glow in its chest core pulses",
+            "fps": 6
+          },
+          {
+            "name": "sweep",
+            "frames": 6,
+            "action": "raises long branch arm high (2), sweeps it in a wide half circle across the ground (2), follow-through and recover (2)",
+            "loop": false,
+            "fps": 10
+          },
+          {
+            "name": "stunned",
+            "frames": 4,
+            "action": "slumped forward, its bark chest split open exposing a glowing green heart core, dizzy",
+            "fps": 6
+          }
+        ],
+        "removeBackground": true,
+        "gif": true,
+        "stills": {
+          "": "https://cdn.playabl.ai/UserProjects/6a9e670953f9b65c6e24ec56/assets/transient/af_1796374500847_96qhtra.png"
+        },
+        "assetId": "6b128006957ebb9d8dd3d457"
+      }
+    }
+  },
+  "HUTAN_E0_IDLE": {
+    "src": "/generated-assets/hutan_e0_idle-transparent.webp",
+    "kind": "image",
+    "label": "Spore idle",
+    "recipe": {
+      "prompt": "Use case: player character animation for a three-quarter view 2.5D forest adventure. Subject: Spore, the tiny round seed mushroom spirit from the base image, exact same design, facing right. Style: soft painted storybook rendering, same size and position in every frame. Avoid: ground shadows, text, extra characters.",
+      "playabl": {
+        "tool": "image_gen",
+        "kind": "sprite_sheet",
+        "animations": [
+          {
+            "name": "idle",
+            "frames": 10,
+            "action": "gentle breathing idle: body squashes slightly and rises (frames 1-5), curled sprout sways and settles (6-9), blink on frame 8, back to rest (10)",
+            "fps": 8
+          }
+        ],
+        "facing": "right",
+        "removeBackground": true,
+        "gif": true,
+        "from": {
+          "assetKey": "HUTAN_E0_BASE"
+        },
+        "assetId": "6b1283f9957ebb9d8dd3f44d"
+      }
+    }
+  },
+  "HUTAN_E0_WALK": {
+    "src": "/generated-assets/hutan_e0_walk-transparent.webp",
+    "kind": "image",
+    "label": "Spore walk",
+    "recipe": {
+      "prompt": "Use case: player character animation for a three-quarter view 2.5D forest adventure. Subject: Spore, the tiny round seed mushroom spirit from the base image, exact same design, facing right. Style: soft painted storybook rendering, same size and position in every frame. Avoid: ground shadows, text, extra characters.",
+      "playabl": {
+        "tool": "image_gen",
+        "kind": "sprite_sheet",
+        "animations": [
+          {
+            "name": "walk",
+            "frames": 10,
+            "action": "cute hopping waddle facing right: step with front foot (contact, down, passing, up, up), step with back foot (contact, down, passing, up, up); round body bounces, sprout bobs",
+            "fps": 14
+          }
+        ],
+        "facing": "right",
+        "removeBackground": true,
+        "gif": true,
+        "from": {
+          "assetKey": "HUTAN_E0_BASE"
+        },
+        "assetId": "6b1283fbbd2a004eed5c9227"
+      }
+    }
+  },
+  "HUTAN_E0_FALL": {
+    "src": "/generated-assets/hutan_e0_fall-transparent.webp",
+    "kind": "image",
+    "label": "Spore fall",
+    "recipe": {
+      "prompt": "Use case: player character animation for a three-quarter view 2.5D forest adventure. Subject: Spore, the tiny round seed mushroom spirit from the base image, exact same design, facing right. Style: soft painted storybook rendering, same size in every frame. Avoid: ground shadows, text, extra characters.",
+      "playabl": {
+        "tool": "image_gen",
+        "kind": "sprite_sheet",
+        "animations": [
+          {
+            "name": "fall",
+            "frames": 10,
+            "action": "falling and landing: drifting down from apex with sprout fluttering up (4), feet reach down (2), lands with a squash (2), springs back to standing (2)",
+            "loop": false,
+            "fps": 14
+          }
+        ],
+        "facing": "right",
+        "removeBackground": true,
+        "gif": true,
+        "from": {
+          "assetKey": "HUTAN_E0_BASE"
+        },
+        "assetId": "6b12840177be4317c95d527e"
+      }
+    }
+  },
+  "HUTAN_E0_JUMP": {
+    "src": "/generated-assets/hutan_e0_jump-transparent.webp",
+    "kind": "image",
+    "label": "Spore jump",
+    "recipe": {
+      "prompt": "Use case: player character animation for a three-quarter view 2.5D forest adventure. Subject: Spore, the tiny round seed mushroom spirit from the base image, exact same design, facing right. Style: soft painted storybook rendering, same size in every frame. Avoid: ground shadows, text, extra characters.",
+      "playabl": {
+        "tool": "image_gen",
+        "kind": "sprite_sheet",
+        "animations": [
+          {
+            "name": "jump",
+            "frames": 10,
+            "action": "jump rising: crouch squash anticipation (2), push off stretching upward (2), airborne rising with tiny feet tucked and sprout streaming (4), reaching apex round and happy (2)",
+            "loop": false,
+            "fps": 14
+          }
+        ],
+        "facing": "right",
+        "removeBackground": true,
+        "gif": true,
+        "from": {
+          "assetKey": "HUTAN_E0_BASE"
+        },
+        "assetId": "6b1283fec0e2b4006cd8ecd1"
+      }
+    }
+  },
+  "HUTAN_E0_SKILL": {
+    "src": "/generated-assets/hutan_e0_skill-transparent.webp",
+    "kind": "image",
+    "label": "Spore skill",
+    "recipe": {
+      "prompt": "Use case: player character animation for a three-quarter view 2.5D forest adventure. Subject: Spore, the tiny round seed mushroom spirit from the base image, exact same design, facing right. Style: soft painted storybook rendering, same size in every frame. Avoid: ground shadows, text, extra characters.",
+      "playabl": {
+        "tool": "image_gen",
+        "kind": "sprite_sheet",
+        "animations": [
+          {
+            "name": "skill",
+            "frames": 10,
+            "action": "spore pulse skill: gathers glowing green spores around itself (3), its mossy top glows bright (2), releases a ring burst of green moss spores outward (3), settles (2)",
+            "loop": false,
+            "fps": 20
+          }
+        ],
+        "facing": "right",
+        "removeBackground": true,
+        "gif": true,
+        "from": {
+          "assetKey": "HUTAN_E0_BASE"
+        },
+        "assetId": "6b12840a77be4317c95d52b4"
+      }
+    }
+  },
+  "HUTAN_E0_DODGE": {
+    "src": "/generated-assets/hutan_e0_dodge-transparent.webp",
+    "kind": "image",
+    "label": "Spore dodge",
+    "recipe": {
+      "prompt": "Use case: player character animation for a three-quarter view 2.5D forest adventure. Subject: Spore, the tiny round seed mushroom spirit from the base image, exact same design, facing right. Style: soft painted storybook rendering, same size in every frame. Avoid: ground shadows, text, extra characters.",
+      "playabl": {
+        "tool": "image_gen",
+        "kind": "sprite_sheet",
+        "animations": [
+          {
+            "name": "dodge",
+            "frames": 10,
+            "action": "quick evasive roll to the right: crouch (1), tucks into a ball and rolls forward one full turn (6), pops back upright (2), settle (1)",
+            "loop": false,
+            "fps": 30
+          }
+        ],
+        "facing": "right",
+        "removeBackground": true,
+        "gif": true,
+        "from": {
+          "assetKey": "HUTAN_E0_BASE"
+        },
+        "assetId": "6b128407957ebb9d8dd3f4cd"
+      }
+    }
+  },
+  "HUTAN_E0_ATTACK": {
+    "src": "/generated-assets/hutan_e0_attack-transparent.webp",
+    "kind": "image",
+    "label": "Spore attack",
+    "recipe": {
+      "prompt": "Use case: player character animation for a three-quarter view 2.5D forest adventure. Subject: Spore, the tiny round seed mushroom spirit from the base image, exact same design, facing right. Style: soft painted storybook rendering, same size in every frame. Avoid: ground shadows, text, extra characters.",
+      "playabl": {
+        "tool": "image_gen",
+        "kind": "sprite_sheet",
+        "animations": [
+          {
+            "name": "attack",
+            "frames": 10,
+            "action": "spore clap attack to the right: wind-up leaning back (2), lunges forward headbutting with its mossy top (2), a puff of cream spore dust bursts in front (2), follow-through (2), settle back (2)",
+            "loop": false,
+            "fps": 30
+          }
+        ],
+        "facing": "right",
+        "removeBackground": true,
+        "gif": true,
+        "from": {
+          "assetKey": "HUTAN_E0_BASE"
+        },
+        "assetId": "6b128404ece40ac7aa275033"
+      }
+    }
+  },
+  "CABE_E0_IDLE": {
+    "src": "/generated-assets/cabe_e0_idle-transparent.webp",
+    "kind": "image",
+    "label": "Bibit Cabe idle",
+    "recipe": {
+      "prompt": "Use case: player character animation for a three-quarter view 2.5D forest adventure. Subject: Bibit Cabe, the small chili-bud mushroom spirit from the base image, exact same design, facing right. Style: soft painted storybook rendering, same size and position in every frame. Avoid: ground shadows, text, extra characters.",
+      "playabl": {
+        "tool": "image_gen",
+        "kind": "sprite_sheet",
+        "animations": [
+          {
+            "name": "idle",
+            "frames": 10,
+            "action": "gentle breathing idle: body squashes slightly and rises (frames 1-5), curled stem on the green bud cap sways and settles (6-9), blink on frame 8, back to rest (10)",
+            "fps": 8
+          }
+        ],
+        "facing": "right",
+        "removeBackground": true,
+        "gif": true,
+        "from": {
+          "assetKey": "CABE_E0_BASE"
+        },
+        "assetId": "6b1284b077be4317c95d5802"
+      }
+    }
+  },
+  "CABE_E0_WALK": {
+    "src": "/generated-assets/cabe_e0_walk-transparent.webp",
+    "kind": "image",
+    "label": "Bibit Cabe walk",
+    "recipe": {
+      "prompt": "Use case: player character animation for a three-quarter view 2.5D forest adventure. Subject: Bibit Cabe, the small chili-bud mushroom spirit from the base image, exact same design, facing right. Style: soft painted storybook rendering, same size in every frame. Avoid: ground shadows, text, extra characters.",
+      "playabl": {
+        "tool": "image_gen",
+        "kind": "sprite_sheet",
+        "animations": [
+          {
+            "name": "walk",
+            "frames": 10,
+            "action": "cute waddle walk facing right: step with front foot (contact, down, passing, up, up), step with back foot (contact, down, passing, up, up); bud cap bobs",
+            "fps": 14
+          }
+        ],
+        "facing": "right",
+        "removeBackground": true,
+        "gif": true,
+        "from": {
+          "assetKey": "CABE_E0_BASE"
+        },
+        "assetId": "6b1284b2ece40ac7aa275626"
+      }
+    }
+  },
+  "CABE_E0_FALL": {
+    "src": "/generated-assets/cabe_e0_fall-transparent.webp",
+    "kind": "image",
+    "label": "Bibit Cabe fall",
+    "recipe": {
+      "prompt": "Use case: player character animation for a three-quarter view 2.5D forest adventure. Subject: Bibit Cabe, the small chili-bud mushroom spirit from the base image, exact same design, facing right. Style: soft painted storybook rendering, same size in every frame. Avoid: ground shadows, text, extra characters.",
+      "playabl": {
+        "tool": "image_gen",
+        "kind": "sprite_sheet",
+        "animations": [
+          {
+            "name": "fall",
+            "frames": 10,
+            "action": "falling and landing: drifting down from apex with stem fluttering up (4), feet reach down (2), lands with a squash (2), springs back to standing (2)",
+            "loop": false,
+            "fps": 14
+          }
+        ],
+        "facing": "right",
+        "removeBackground": true,
+        "gif": true,
+        "from": {
+          "assetKey": "CABE_E0_BASE"
+        },
+        "assetId": "6b1284b8957ebb9d8dd3fa2b"
+      }
+    }
+  },
+  "CABE_E0_JUMP": {
+    "src": "/generated-assets/cabe_e0_jump-transparent.webp",
+    "kind": "image",
+    "label": "Bibit Cabe jump",
+    "recipe": {
+      "prompt": "Use case: player character animation for a three-quarter view 2.5D forest adventure. Subject: Bibit Cabe, the small chili-bud mushroom spirit from the base image, exact same design, facing right. Style: soft painted storybook rendering, same size in every frame. Avoid: ground shadows, text, extra characters.",
+      "playabl": {
+        "tool": "image_gen",
+        "kind": "sprite_sheet",
+        "animations": [
+          {
+            "name": "jump",
+            "frames": 10,
+            "action": "jump rising: crouch squash anticipation (2), push off stretching upward (2), airborne rising with feet tucked and stem streaming (4), reaching apex (2)",
+            "loop": false,
+            "fps": 14
+          }
+        ],
+        "facing": "right",
+        "removeBackground": true,
+        "gif": true,
+        "from": {
+          "assetKey": "CABE_E0_BASE"
+        },
+        "assetId": "6b1284b5ece40ac7aa275637"
+      }
+    }
+  },
+  "CABE_E0_DODGE": {
+    "src": "/generated-assets/cabe_e0_dodge-transparent.webp",
+    "kind": "image",
+    "label": "Bibit Cabe dodge",
+    "recipe": {
+      "prompt": "Use case: player character animation for a three-quarter view 2.5D forest adventure. Subject: Bibit Cabe, the small chili-bud mushroom spirit from the base image, exact same design, facing right. Style: soft painted storybook rendering, same size in every frame. Avoid: ground shadows, text, extra characters.",
+      "playabl": {
+        "tool": "image_gen",
+        "kind": "sprite_sheet",
+        "animations": [
+          {
+            "name": "dodge",
+            "frames": 10,
+            "action": "quick evasive roll to the right: crouch (1), tucks into a ball and rolls forward one full turn (6), pops back upright (2), settle (1)",
+            "loop": false,
+            "fps": 30
+          }
+        ],
+        "facing": "right",
+        "removeBackground": true,
+        "gif": true,
+        "from": {
+          "assetKey": "CABE_E0_BASE"
+        },
+        "assetId": "6b1284bec0e2b4006cd8f2d7"
+      }
+    }
+  },
+  "CABE_E0_SKILL": {
+    "src": "/generated-assets/cabe_e0_skill-transparent.webp",
+    "kind": "image",
+    "label": "Bibit Cabe skill",
+    "recipe": {
+      "prompt": "Use case: player character animation for a three-quarter view 2.5D forest adventure. Subject: Bibit Cabe, the small chili-bud mushroom spirit from the base image, exact same design, facing right. Style: soft painted storybook rendering, same size in every frame. Avoid: ground shadows, text, extra characters.",
+      "playabl": {
+        "tool": "image_gen",
+        "kind": "sprite_sheet",
+        "animations": [
+          {
+            "name": "skill",
+            "frames": 10,
+            "action": "spark skill: bud cap heats up glowing orange (3), leans back (1), thrusts forward releasing a small fiery spark to the right (3), tiny smoke wisps and settle (3)",
+            "loop": false,
+            "fps": 20
+          }
+        ],
+        "facing": "right",
+        "removeBackground": true,
+        "gif": true,
+        "from": {
+          "assetKey": "CABE_E0_BASE"
+        },
+        "assetId": "6b1284c1bd2a004eed5c9869"
+      }
+    }
+  },
+  "CABE_E0_ATTACK": {
+    "src": "/generated-assets/cabe_e0_attack-transparent.webp",
+    "kind": "image",
+    "label": "Bibit Cabe attack",
+    "recipe": {
+      "prompt": "Use case: player character animation for a three-quarter view 2.5D forest adventure. Subject: Bibit Cabe, the small chili-bud mushroom spirit from the base image, exact same design, facing right. Style: soft painted storybook rendering, same size in every frame. Avoid: ground shadows, text, extra characters.",
+      "playabl": {
+        "tool": "image_gen",
+        "kind": "sprite_sheet",
+        "animations": [
+          {
+            "name": "attack",
+            "frames": 10,
+            "action": "spore clap attack to the right: wind-up leaning back (2), lunges forward headbutting with its bud cap (2), a puff of warm cream spore dust bursts in front (2), follow-through (2), settle back (2)",
+            "loop": false,
+            "fps": 30
+          }
+        ],
+        "facing": "right",
+        "removeBackground": true,
+        "gif": true,
+        "from": {
+          "assetKey": "CABE_E0_BASE"
+        },
+        "assetId": "6b1284bb31088f13f1f62c6b"
+      }
+    }
+  }
+}

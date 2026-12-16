@@ -1,0 +1,43 @@
+{
+  "moveSpeed": {
+    "type": "number",
+    "value": 1,
+    "min": 0.6,
+    "max": 1.6,
+    "step": 0.05,
+    "name": "Kecepatan jalan",
+    "description": "Pengali kecepatan jalan jamur (dasar 3,8 tile per detik).",
+    "group": "def:player",
+    "index": 1
+  },
+  "playerDamage": {
+    "type": "number",
+    "value": 1,
+    "min": 0.5,
+    "max": 3,
+    "step": 0.1,
+    "name": "Kekuatan serangan",
+    "description": "Pengali damage Tepuk Spora dan skill. Lebih tinggi membuat musuh dan bos cepat kalah.",
+    "group": "def:player",
+    "index": 2
+  },
+  "screenShake": {
+    "type": "number",
+    "value": 1,
+    "min": 0,
+    "max": 2,
+    "step": 0.1,
+    "name": "Getar layar",
+    "description": "Seberapa kuat layar bergetar saat terkena serangan atau bos menghantam.",
+    "group": "def:effects",
+    "index": 1
+  },
+  "godMode": {
+    "type": "boolean",
+    "value": false,
+    "name": "Kebal (debug)",
+    "description": "Pemain tidak menerima damage, untuk menjelajah dan menguji area.",
+    "group": "quick",
+    "index": 1
+  }
+}

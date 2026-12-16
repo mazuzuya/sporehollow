@@ -1,0 +1,192 @@
+﻿Aset,Berkas,Pengerjaan,Atlas awal,Atlas revisi,Median tinggi frame awal px,Median tinggi frame revisi px,Median tinggi serangan samping awal px,Median tinggi serangan samping revisi px,Pose serangan samping awal,Pose serangan samping revisi,Pose jalan samping awal,Pose jalan samping revisi,Ukuran awal byte,Ukuran revisi byte
+HUTAN_E1_BASE,hutan_e1_base-transparent.webp,Aset statis atau potret,900 x 707,900 x 707,,,,,0,0,0,0,92904,92904
+HUTAN_E1_WALK,hutan_e1_walk-transparent.webp,Animasi asli,4088 x 452,4088 x 452,242.5,242.5,,,0,0,10,10,191284,191284
+HUTAN_E0_BASE,hutan_e0_base-transparent.webp,Aset statis atau potret,493 x 693,493 x 693,,,,,0,0,0,0,54566,54566
+HUTAN_E2_BASE,hutan_e2_base-transparent.webp,Aset statis atau potret,873 x 775,873 x 775,,,,,0,0,0,0,114750,114750
+HUTAN_E3_BASE,hutan_e3_base-transparent.webp,Aset statis atau potret,790 x 913,790 x 913,,,,,0,0,0,0,91108,91108
+HUTAN_E4_BASE,hutan_e4_base-transparent.webp,Aset statis atau potret,985 x 827,985 x 827,,,,,0,0,0,0,88300,88300
+CABE_E1_BASE,cabe_e1_base-transparent.webp,Aset statis atau potret,632 x 782,632 x 782,,,,,0,0,0,0,63272,63272
+CABE_E0_BASE,cabe_e0_base-transparent.webp,Aset statis atau potret,492 x 692,492 x 692,,,,,0,0,0,0,44924,44924
+CABE_E3_BASE,cabe_e3_base-transparent.webp,Aset statis atau potret,696 x 864,696 x 864,,,,,0,0,0,0,81176,81176
+CABE_E4_BASE,cabe_e4_base-transparent.webp,Aset statis atau potret,802 x 880,802 x 880,,,,,0,0,0,0,101342,101342
+CABE_E5_BASE,cabe_e5_base-transparent.webp,Aset statis atau potret,864 x 891,864 x 891,,,,,0,0,0,0,111324,111324
+HUTAN_E6_BASE,hutan_e6_base-transparent.webp,Aset statis atau potret,881 x 878,881 x 878,,,,,0,0,0,0,190274,190274
+CABE_E6_BASE,cabe_e6_base-transparent.webp,Aset statis atau potret,940 x 910,940 x 910,,,,,0,0,0,0,132798,132798
+CABE_E2_BASE,cabe_e2_base-transparent.webp,Aset statis atau potret,803 x 848,803 x 848,,,,,0,0,0,0,95058,95058
+HUTAN_E5_BASE,hutan_e5_base-transparent.webp,Aset statis atau potret,950 x 760,950 x 760,,,,,0,0,0,0,157570,157570
+JELI_E0_BASE,jeli_e0_base-transparent.webp,Aset statis atau potret,452 x 516,452 x 516,,,,,0,0,0,0,37574,37574
+JELI_E1_BASE,jeli_e1_base-transparent.webp,Aset statis atau potret,734 x 755,734 x 755,,,,,0,0,0,0,66134,66134
+JELI_E2_BASE,jeli_e2_base-transparent.webp,Aset statis atau potret,822 x 706,822 x 706,,,,,0,0,0,0,75326,75326
+JELI_E3_BASE,jeli_e3_base-transparent.webp,Aset statis atau potret,832 x 718,832 x 718,,,,,0,0,0,0,76986,76986
+JELI_E4_BASE,jeli_e4_base-transparent.webp,Aset statis atau potret,869 x 672,869 x 672,,,,,0,0,0,0,71566,71566
+KRISTAL_E2_BASE,kristal_e2_base-transparent.webp,Aset statis atau potret,716 x 791,716 x 791,,,,,0,0,0,0,80008,80008
+KRISTAL_E1_BASE,kristal_e1_base-transparent.webp,Aset statis atau potret,873 x 637,873 x 637,,,,,0,0,0,0,72270,72270
+KRISTAL_E0_BASE,kristal_e0_base-transparent.webp,Aset statis atau potret,515 x 599,515 x 599,,,,,0,0,0,0,43044,43044
+KRISTAL_E4_BASE,kristal_e4_base-transparent.webp,Aset statis atau potret,819 x 802,819 x 802,,,,,0,0,0,0,88606,88606
+JELI_E6_BASE,jeli_e6_base-transparent.webp,Aset statis atau potret,985 x 665,985 x 665,,,,,0,0,0,0,86204,86204
+KRISTAL_E5_BASE,kristal_e5_base-transparent.webp,Aset statis atau potret,849 x 817,849 x 817,,,,,0,0,0,0,110646,110646
+KRISTAL_E3_BASE,kristal_e3_base-transparent.webp,Aset statis atau potret,828 x 777,828 x 777,,,,,0,0,0,0,98818,98818
+JELI_E5_BASE,jeli_e5_base-transparent.webp,Aset statis atau potret,931 x 779,931 x 779,,,,,0,0,0,0,105108,105108
+KRISTAL_E6_BASE,kristal_e6_base-transparent.webp,Aset statis atau potret,948 x 817,948 x 817,,,,,0,0,0,0,143278,143278
+GROUND_MOSS,ground_moss.webp,Aset statis atau potret,1024 x 1536,1024 x 1536,,,,,0,0,0,0,171358,171358
+GROUND_STONE,ground_stone.webp,Aset statis atau potret,1024 x 1536,1024 x 1536,,,,,0,0,0,0,154026,154026
+WORLD_PROPS,world_props-transparent.webp,Aset statis atau potret,1968 x 816,1968 x 816,251.0,251.0,,,0,0,0,0,280998,280998
+OBJECTS_A,objects_a-transparent.webp,Aset statis atau potret,1584 x 1200,1584 x 1200,273.0,273.0,,,0,0,0,0,313262,313262
+UI_ICONS,ui_icons-transparent.webp,Aset statis atau potret,1584 x 1200,1584 x 1200,258.5,258.5,,,0,0,0,0,194564,194564
+TITLE_BG,title_bg.webp,Aset statis atau potret,1536 x 1536,1536 x 1536,,,,,0,0,0,0,170852,170852
+OBJECTS_B,objects_b-transparent.webp,Aset statis atau potret,1584 x 1584,1584 x 1584,277.5,277.5,,,0,0,0,0,439668,439668
+NPCS,npcs-transparent.webp,Aset statis atau potret,1392 x 496,1392 x 496,399,399,,,0,0,0,0,113352,113352
+FX_COMBAT,fx_combat-transparent.webp,Animasi asli,3504 x 1776,3504 x 1776,256.5,256.5,,,0,0,0,0,102846,102846
+ENEMY_SIPUT,enemy_siput-transparent.webp,Animasi asli,3504 x 1200,3504 x 1200,408.0,408.0,,,0,0,0,0,262376,262376
+ENEMY_KUMBANG,enemy_kumbang-transparent.webp,Animasi asli,3504 x 1776,3504 x 1776,440.0,440.0,,,0,0,6,6,301768,301768
+BOSS_RANTING,boss_ranting-transparent.webp,Animasi asli,3504 x 1776,3504 x 1776,480.0,480.0,,,0,0,0,0,458510,458510
+HUTAN_E0_IDLE,hutan_e0_idle-transparent.webp,Animasi asli,4088 x 452,4088 x 452,294.5,294.5,,,0,0,0,0,164188,164188
+HUTAN_E0_WALK,hutan_e0_walk-transparent.webp,Animasi asli,4088 x 452,4088 x 452,283.5,283.5,,,0,0,10,10,168188,168188
+HUTAN_E0_FALL,hutan_e0_fall-transparent.webp,Animasi asli,4088 x 452,4088 x 452,294.5,294.5,,,0,0,0,0,161092,161092
+HUTAN_E0_JUMP,hutan_e0_jump-transparent.webp,Animasi asli,4088 x 452,4088 x 452,273.0,273.0,,,0,0,0,0,170464,170464
+HUTAN_E0_SKILL,hutan_e0_skill-transparent.webp,Animasi asli,4088 x 452,4088 x 452,292.0,292.0,,,0,0,0,0,168638,168638
+HUTAN_E0_DODGE,hutan_e0_dodge-transparent.webp,Animasi asli,4088 x 452,4088 x 452,249.0,249.0,,,0,0,0,0,166758,166758
+HUTAN_E0_ATTACK,hutan_e0_attack-transparent.webp,Animasi asli,4088 x 452,4088 x 452,284.5,284.5,284.5,284.5,10,10,0,0,187616,187616
+CABE_E0_IDLE,cabe_e0_idle-transparent.webp,Animasi asli,4088 x 452,4088 x 452,294.0,294.0,,,0,0,0,0,150940,150940
+CABE_E0_WALK,cabe_e0_walk-transparent.webp,Animasi asli,4089 x 497,4089 x 497,324.0,324.0,,,0,0,9,9,159202,159202
+CABE_E0_FALL,cabe_e0_fall-transparent.webp,Animasi asli,4088 x 452,4088 x 452,282.0,282.0,,,0,0,0,0,150048,150048
+CABE_E0_JUMP,cabe_e0_jump-transparent.webp,Animasi asli,4088 x 452,4088 x 452,275.5,275.5,,,0,0,0,0,151010,151010
+CABE_E0_DODGE,cabe_e0_dodge-transparent.webp,Animasi asli,4088 x 452,4088 x 452,249.0,249.0,,,0,0,0,0,144802,144802
+CABE_E0_SKILL,cabe_e0_skill-transparent.webp,Animasi asli,4088 x 452,4088 x 452,297.0,297.0,,,0,0,0,0,164006,164006
+CABE_E0_ATTACK,cabe_e0_attack-transparent.webp,Animasi asli,4088 x 452,4088 x 452,290.0,290.0,290.0,290.0,10,10,0,0,175552,175552
+HUTAN_E0_ATLAS,hutan_e0_atlas.webp,Atlas dari sumber resolusi tinggi dengan gerak bagian tubuh,1440 x 2592,3840 x 1912,103,262,103,265,7,7,8,8,1030354,3214282
+HUTAN_E1_ATLAS,hutan_e1_atlas.webp,Pose ImageGen untuk gerakan utama dan rig bagian tubuh untuk gerakan lain,1440 x 2592,3805 x 2558,86,251.0,87,267.0,7,8,8,8,1182876,3988434
+HUTAN_E2_ATLAS,hutan_e2_atlas.webp,Atlas dari sumber resolusi tinggi dengan gerak bagian tubuh,1440 x 2592,3818 x 2707,97,263,97,258,7,7,8,8,1317218,4937040
+HUTAN_E3_ATLAS,hutan_e3_atlas.webp,Atlas dari sumber resolusi tinggi dengan gerak bagian tubuh,1440 x 2592,3840 x 2398,103,263,103,264,7,7,8,8,1188010,3803726
+HUTAN_E4_ATLAS,hutan_e4_atlas.webp,Atlas dari sumber resolusi tinggi dengan gerak bagian tubuh,1440 x 2592,3787 x 2933,92,263,92,265,7,7,8,8,1183284,4355258
+HUTAN_E5_ATLAS,hutan_e5_atlas.webp,Atlas dari sumber resolusi tinggi dengan gerak bagian tubuh,1440 x 2592,3787 x 2949,87,263,88,265,7,7,8,8,1296286,6188310
+HUTAN_E6_ATLAS,hutan_e6_atlas.webp,Atlas dari sumber resolusi tinggi dengan gerak bagian tubuh,1440 x 2592,3838 x 2704,103,265,103,265,7,7,8,8,1710886,6461622
+CABE_E0_ATLAS,cabe_e0_atlas.webp,Atlas dari sumber resolusi tinggi dengan gerak bagian tubuh,1440 x 2592,3843 x 1888,103,263,104,260,7,7,8,8,1056832,2789388
+CABE_E1_ATLAS,cabe_e1_atlas.webp,Pose ImageGen untuk gerakan utama dan rig bagian tubuh untuk gerakan lain,1440 x 2592,3832 x 1930,103,266.0,102,265.5,7,8,8,8,1133796,3078556
+CABE_E2_ATLAS,cabe_e2_atlas.webp,Atlas dari sumber resolusi tinggi dengan gerak bagian tubuh,1440 x 2592,3829 x 2416,103,263,103,264,7,7,8,8,1287176,3737136
+CABE_E3_ATLAS,cabe_e3_atlas.webp,Atlas dari sumber resolusi tinggi dengan gerak bagian tubuh,1440 x 2592,3828 x 2156,103,264,104,263,7,7,8,8,1136618,3288938
+CABE_E4_ATLAS,cabe_e4_atlas.webp,Atlas dari sumber resolusi tinggi dengan gerak bagian tubuh,1440 x 2592,3818 x 2400,103,263,103,263,7,7,8,8,1229554,3577986
+CABE_E5_ATLAS,cabe_e5_atlas.webp,Atlas revisi ImageGen terdahulu,3582 x 3572,3582 x 3572,295,295,274.0,274.0,8,8,8,8,13267780,13267780
+CABE_E6_ATLAS,cabe_e6_atlas.webp,Atlas dari sumber resolusi tinggi dengan gerak bagian tubuh,1440 x 2592,3798 x 2664,103,263,103,249,7,7,8,8,1434808,4272152
+JELI_E0_ATLAS,jeli_e0_atlas.webp,Atlas dari sumber resolusi tinggi dengan gerak bagian tubuh,1440 x 2592,3842 x 2420,103,264,103,258,7,7,8,8,1121518,3174520
+JELI_E1_ATLAS,jeli_e1_atlas.webp,Atlas dari sumber resolusi tinggi dengan gerak bagian tubuh,1440 x 2592,3821 x 2429,103,263,104,259,7,7,8,8,1161006,3378874
+JELI_E2_ATLAS,jeli_e2_atlas.webp,Atlas dari sumber resolusi tinggi dengan gerak bagian tubuh,1440 x 2592,3842 x 2968,93,263,94,265,7,7,8,8,1161970,3945278
+JELI_E3_ATLAS,jeli_e3_atlas.webp,Atlas dari sumber resolusi tinggi dengan gerak bagian tubuh,1440 x 2592,3787 x 2950,94,264,95,264,7,7,8,8,1109126,3729486
+JELI_E4_ATLAS,jeli_e4_atlas.webp,Atlas dari sumber resolusi tinggi dengan gerak bagian tubuh,1440 x 2592,3768 x 3207,85,264,85,250,7,7,8,8,1028086,4051034
+JELI_E5_ATLAS,jeli_e5_atlas.webp,Atlas dari sumber resolusi tinggi dengan gerak bagian tubuh,1440 x 2592,3841 x 2949,91,262,92,264,7,7,8,8,1186700,4302110
+JELI_E6_ATLAS,jeli_e6_atlas.webp,Atlas dari sumber resolusi tinggi dengan gerak bagian tubuh,1440 x 2592,3764 x 3466,74,258,75,252,7,7,8,8,954604,4481498
+KRISTAL_E0_ATLAS,kristal_e0_atlas.webp,Atlas dari sumber resolusi tinggi dengan gerak bagian tubuh,1440 x 2592,3753 x 2184,103,262,103,264,7,7,8,8,1033832,3089448
+KRISTAL_E1_ATLAS,kristal_e1_atlas.webp,Atlas dari sumber resolusi tinggi dengan gerak bagian tubuh,1440 x 2592,3836 x 3462,80,262,81,256,7,7,8,8,1021884,4514212
+KRISTAL_E2_ATLAS,kristal_e2_atlas.webp,Atlas dari sumber resolusi tinggi dengan gerak bagian tubuh,1440 x 2592,3827 x 2414,103,263,103,260,7,7,8,8,1125818,3526294
+KRISTAL_E3_ATLAS,kristal_e3_atlas.webp,Atlas dari sumber resolusi tinggi dengan gerak bagian tubuh,1440 x 2592,3805 x 2711,102,262,102,263,7,7,8,8,1349360,4321848
+KRISTAL_E4_ATLAS,kristal_e4_atlas.webp,Atlas dari sumber resolusi tinggi dengan gerak bagian tubuh,1440 x 2592,3832 x 2655,103,263,103,264,7,7,8,8,1237548,3880666
+KRISTAL_E5_ATLAS,kristal_e5_atlas.webp,Atlas dari sumber resolusi tinggi dengan gerak bagian tubuh,1440 x 2592,3687 x 2704,102,262,103,254,7,7,8,8,1352426,4283362
+KRISTAL_E6_ATLAS,kristal_e6_atlas.webp,Atlas dari sumber resolusi tinggi dengan gerak bagian tubuh,1440 x 2592,3789 x 2941,94,263,95,261,7,7,8,8,1303002,4895234
+SALJU_E0_BASE,salju_e0_base-transparent.webp,Aset statis atau potret,218 x 268,218 x 268,,,,,0,0,0,0,20752,20752
+SALJU_E1_BASE,salju_e1_base-transparent.webp,Aset statis atau potret,357 x 298,357 x 298,,,,,0,0,0,0,32298,32298
+SALJU_E2_BASE,salju_e2_base-transparent.webp,Aset statis atau potret,307 x 351,307 x 351,,,,,0,0,0,0,35678,35678
+SALJU_E3_BASE,salju_e3_base-transparent.webp,Aset statis atau potret,405 x 302,405 x 302,,,,,0,0,0,0,40390,40390
+SALJU_E4_BASE,salju_e4_base-transparent.webp,Aset statis atau potret,375 x 339,375 x 339,,,,,0,0,0,0,46632,46632
+SALJU_E5_BASE,salju_e5_base-transparent.webp,Aset statis atau potret,397 x 344,397 x 344,,,,,0,0,0,0,44902,44902
+SALJU_E6_BASE,salju_e6_base-transparent.webp,Aset statis atau potret,395 x 365,395 x 365,,,,,0,0,0,0,54462,54462
+SALJU_E0_ATLAS,salju_e0_atlas.webp,Atlas dari sumber resolusi tinggi dengan gerak bagian tubuh,1440 x 2592,3842 x 2186,103,263,104,259,7,7,8,8,990772,2842012
+SALJU_E1_ATLAS,salju_e1_atlas.webp,Atlas dari sumber resolusi tinggi dengan gerak bagian tubuh,1440 x 2592,3802 x 3220,91,264,92,259,7,7,8,8,1019562,3667714
+SALJU_E2_ATLAS,salju_e2_atlas.webp,Atlas dari sumber resolusi tinggi dengan gerak bagian tubuh,1440 x 2592,3786 x 2457,103,264,103,252,7,7,8,8,1135696,3382960
+SALJU_E3_ATLAS,salju_e3_atlas.webp,Atlas dari sumber resolusi tinggi dengan gerak bagian tubuh,1440 x 2592,3843 x 3501,83,265,83,265,7,7,8,8,1008336,4283452
+SALJU_E4_ATLAS,salju_e4_atlas.webp,Atlas dari sumber resolusi tinggi dengan gerak bagian tubuh,1440 x 2592,3790 x 2957,99,265,99,259,7,7,8,8,1266826,4291954
+SALJU_E5_ATLAS,salju_e5_atlas.webp,Atlas dari sumber resolusi tinggi dengan gerak bagian tubuh,1440 x 2592,3805 x 2989,95,265,96,261,7,7,8,8,1157504,4068572
+SALJU_E6_ATLAS,salju_e6_atlas.webp,Atlas dari sumber resolusi tinggi dengan gerak bagian tubuh,1440 x 2592,3837 x 2953,100,265,101,262,7,7,8,8,1297602,4447352
+JARUM_E0_BASE,jarum_e0_base-transparent.webp,Aset statis atau potret,331 x 336,331 x 336,,,,,0,0,0,0,43998,43998
+JARUM_E1_BASE,jarum_e1_base-transparent.webp,Aset statis atau potret,384 x 346,384 x 346,,,,,0,0,0,0,46778,46778
+JARUM_E2_BASE,jarum_e2_base-transparent.webp,Aset statis atau potret,370 x 346,370 x 346,,,,,0,0,0,0,45794,45794
+JARUM_E3_BASE,jarum_e3_base-transparent.webp,Aset statis atau potret,393 x 346,393 x 346,,,,,0,0,0,0,47758,47758
+JARUM_E4_BASE,jarum_e4_base-transparent.webp,Aset statis atau potret,418 x 351,418 x 351,,,,,0,0,0,0,51602,51602
+JARUM_E5_BASE,jarum_e5_base-transparent.webp,Aset statis atau potret,396 x 362,396 x 362,,,,,0,0,0,0,50048,50048
+JARUM_E6_BASE,jarum_e6_base-transparent.webp,Aset statis atau potret,439 x 368,439 x 368,,,,,0,0,0,0,58504,58504
+JARUM_E0_ATLAS,jarum_e0_atlas.webp,Atlas dari sumber resolusi tinggi dengan gerak bagian tubuh,1440 x 2592,3747 x 2461,103,264,103,262,7,7,8,8,1246904,4485110
+JARUM_E1_ATLAS,jarum_e1_atlas.webp,Atlas dari sumber resolusi tinggi dengan gerak bagian tubuh,1440 x 2592,3822 x 2718,98,264,99,260,7,7,8,8,1301590,4492780
+JARUM_E2_ATLAS,jarum_e2_atlas.webp,Atlas dari sumber resolusi tinggi dengan gerak bagian tubuh,1440 x 2592,3774 x 2712,102,263,102,260,7,7,8,8,1337862,4401240
+JARUM_E3_ATLAS,jarum_e3_atlas.webp,Atlas dari sumber resolusi tinggi dengan gerak bagian tubuh,1440 x 2592,3793 x 2923,96,263,97,259,7,7,8,8,1298122,4698676
+JARUM_E4_ATLAS,jarum_e4_atlas.webp,Atlas dari sumber resolusi tinggi dengan gerak bagian tubuh,1440 x 2592,3816 x 2722,92,263,93,259,7,7,8,8,1176656,4550442
+JARUM_E5_ATLAS,jarum_e5_atlas.webp,Atlas dari sumber resolusi tinggi dengan gerak bagian tubuh,1440 x 2592,3730 x 2702,100,263,100,250,7,7,8,8,1291020,4399332
+JARUM_E6_ATLAS,jarum_e6_atlas.webp,Atlas dari sumber resolusi tinggi dengan gerak bagian tubuh,1440 x 2592,3766 x 2968,92,263,93,258,7,7,8,8,1265986,4816752
+MAGNET_E0_BASE,magnet_e0_base-transparent.webp,Aset statis atau potret,225 x 329,225 x 329,,,,,0,0,0,0,24782,24782
+MAGNET_E1_BASE,magnet_e1_base-transparent.webp,Aset statis atau potret,299 x 304,299 x 304,,,,,0,0,0,0,26210,26210
+MAGNET_E2_BASE,magnet_e2_base-transparent.webp,Aset statis atau potret,352 x 346,352 x 346,,,,,0,0,0,0,36918,36918
+MAGNET_E3_BASE,magnet_e3_base-transparent.webp,Aset statis atau potret,344 x 333,344 x 333,,,,,0,0,0,0,39324,39324
+MAGNET_E4_BASE,magnet_e4_base-transparent.webp,Aset statis atau potret,269 x 364,269 x 364,,,,,0,0,0,0,34656,34656
+MAGNET_E5_BASE,magnet_e5_base-transparent.webp,Aset statis atau potret,343 x 351,343 x 351,,,,,0,0,0,0,33370,33370
+MAGNET_E6_BASE,magnet_e6_base-transparent.webp,Aset statis atau potret,342 x 373,342 x 373,,,,,0,0,0,0,38424,38424
+MAGNET_E0_ATLAS,magnet_e0_atlas.webp,Atlas dari sumber resolusi tinggi dengan gerak bagian tubuh,1440 x 2592,3817 x 1919,103,264,104,259,7,7,8,8,961536,2816012
+MAGNET_E1_ATLAS,magnet_e1_atlas.webp,Atlas dari sumber resolusi tinggi dengan gerak bagian tubuh,1440 x 2592,3832 x 2460,103,263,103,266,7,7,8,8,1103928,3309644
+MAGNET_E2_ATLAS,magnet_e2_atlas.webp,Atlas dari sumber resolusi tinggi dengan gerak bagian tubuh,1440 x 2592,3832 x 2440,103,263,103,266,7,7,8,8,1165200,3539820
+MAGNET_E3_ATLAS,magnet_e3_atlas.webp,Atlas dari sumber resolusi tinggi dengan gerak bagian tubuh,1440 x 2592,3834 x 2747,103,265,104,266,7,7,8,8,1361970,4214338
+MAGNET_E4_ATLAS,magnet_e4_atlas.webp,Atlas dari sumber resolusi tinggi dengan gerak bagian tubuh,1440 x 2592,3841 x 1926,103,264,104,258,7,7,8,8,1121364,3379790
+MAGNET_E5_ATLAS,magnet_e5_atlas.webp,Atlas dari sumber resolusi tinggi dengan gerak bagian tubuh,1440 x 2592,3769 x 2459,103,263,103,265,7,7,8,8,1122418,3396002
+MAGNET_E6_ATLAS,magnet_e6_atlas.webp,Atlas dari sumber resolusi tinggi dengan gerak bagian tubuh,1440 x 2592,3809 x 2412,103,263,103,264,7,7,8,8,1191158,3596552
+ROTI_E0_BASE,roti_e0_base-transparent.webp,Aset statis atau potret,202 x 229,202 x 229,,,,,0,0,0,0,16008,16008
+ROTI_E1_BASE,roti_e1_base-transparent.webp,Aset statis atau potret,309 x 270,309 x 270,,,,,0,0,0,0,25238,25238
+ROTI_E2_BASE,roti_e2_base-transparent.webp,Aset statis atau potret,362 x 273,362 x 273,,,,,0,0,0,0,27702,27702
+ROTI_E3_BASE,roti_e3_base-transparent.webp,Aset statis atau potret,318 x 299,318 x 299,,,,,0,0,0,0,30236,30236
+ROTI_E4_BASE,roti_e4_base-transparent.webp,Aset statis atau potret,347 x 329,347 x 329,,,,,0,0,0,0,31206,31206
+ROTI_E5_BASE,roti_e5_base-transparent.webp,Aset statis atau potret,352 x 350,352 x 350,,,,,0,0,0,0,33452,33452
+ROTI_E6_BASE,roti_e6_base-transparent.webp,Aset statis atau potret,393 x 347,393 x 347,,,,,0,0,0,0,47236,47236
+ROTI_E0_ATLAS,roti_e0_atlas.webp,Atlas dari sumber resolusi tinggi dengan gerak bagian tubuh,1440 x 2592,3767 x 2164,103,255,103,249,7,7,8,8,1115570,3422240
+ROTI_E1_ATLAS,roti_e1_atlas.webp,Atlas dari sumber resolusi tinggi dengan gerak bagian tubuh,1440 x 2592,3837 x 2949,95,264,96,262,7,7,8,8,1161768,4125988
+ROTI_E2_ATLAS,roti_e2_atlas.webp,Atlas dari sumber resolusi tinggi dengan gerak bagian tubuh,1440 x 2592,3778 x 3210,82,264,83,261,7,7,8,8,1006612,4431370
+ROTI_E3_ATLAS,roti_e3_atlas.webp,Atlas dari sumber resolusi tinggi dengan gerak bagian tubuh,1440 x 2592,3794 x 2720,102,264,104,265,7,7,8,8,1329144,4318150
+ROTI_E4_ATLAS,roti_e4_atlas.webp,Atlas dari sumber resolusi tinggi dengan gerak bagian tubuh,1440 x 2592,3841 x 2679,103,263,104,262,7,7,8,8,1191234,3656244
+ROTI_E5_ATLAS,roti_e5_atlas.webp,Atlas dari sumber resolusi tinggi dengan gerak bagian tubuh,1440 x 2592,3823 x 2686,102,262,104,263,7,7,8,8,1239450,4076272
+ROTI_E6_ATLAS,roti_e6_atlas.webp,Atlas dari sumber resolusi tinggi dengan gerak bagian tubuh,1440 x 2592,3832 x 2970,96,264,97,262,7,7,8,8,1267550,4642620
+SENJA_E0_BASE,senja_e0_base-transparent.webp,Aset statis atau potret,194 x 218,194 x 218,,,,,0,0,0,0,14460,14460
+SENJA_E1_BASE,senja_e1_base-transparent.webp,Aset statis atau potret,286 x 247,286 x 247,,,,,0,0,0,0,20354,20354
+SENJA_E2_BASE,senja_e2_base-transparent.webp,Aset statis atau potret,339 x 341,339 x 341,,,,,0,0,0,0,29548,29548
+SENJA_E3_BASE,senja_e3_base-transparent.webp,Aset statis atau potret,391 x 319,391 x 319,,,,,0,0,0,0,31632,31632
+SENJA_E4_BASE,senja_e4_base-transparent.webp,Aset statis atau potret,366 x 299,366 x 299,,,,,0,0,0,0,29270,29270
+SENJA_E5_BASE,senja_e5_base-transparent.webp,Aset statis atau potret,407 x 300,407 x 300,,,,,0,0,0,0,33808,33808
+SENJA_E6_BASE,senja_e6_base-transparent.webp,Aset statis atau potret,394 x 344,394 x 344,,,,,0,0,0,0,36560,36560
+SENJA_E0_ATLAS,senja_e0_atlas.webp,Atlas dari sumber resolusi tinggi dengan gerak bagian tubuh,1440 x 2592,3784 x 2052,103,240,103,234,7,7,8,8,1100788,2811748
+SENJA_E1_ATLAS,senja_e1_atlas.webp,Atlas dari sumber resolusi tinggi dengan gerak bagian tubuh,1440 x 2592,3834 x 2987,93,264,95,259,7,7,8,8,1106034,3682730
+SENJA_E2_ATLAS,senja_e2_atlas.webp,Atlas dari sumber resolusi tinggi dengan gerak bagian tubuh,1440 x 2592,3833 x 2696,103,264,103,266,7,7,8,8,1186796,3465352
+SENJA_E3_ATLAS,senja_e3_atlas.webp,Atlas dari sumber resolusi tinggi dengan gerak bagian tubuh,1440 x 2592,3743 x 3249,89,265,89,253,7,7,8,8,1078524,3815002
+SENJA_E4_ATLAS,senja_e4_atlas.webp,Atlas dari sumber resolusi tinggi dengan gerak bagian tubuh,1440 x 2592,3747 x 3228,88,265,90,257,7,7,8,8,1115026,4019498
+SENJA_E5_ATLAS,senja_e5_atlas.webp,Atlas dari sumber resolusi tinggi dengan gerak bagian tubuh,1440 x 2592,3841 x 3549,81,266,82,265,7,7,8,8,1076728,4691026
+SENJA_E6_ATLAS,senja_e6_atlas.webp,Atlas dari sumber resolusi tinggi dengan gerak bagian tubuh,1440 x 2592,3839 x 2992,94,265,96,259,7,7,8,8,1187792,4003400
+MADU_E0_BASE,madu_e0_base-transparent.webp,Aset statis atau potret,230 x 264,230 x 264,,,,,0,0,0,0,20456,20456
+MADU_E1_BASE,madu_e1_base-transparent.webp,Aset statis atau potret,314 x 303,314 x 303,,,,,0,0,0,0,29990,29990
+MADU_E2_BASE,madu_e2_base-transparent.webp,Aset statis atau potret,339 x 290,339 x 290,,,,,0,0,0,0,30880,30880
+MADU_E3_BASE,madu_e3_base-transparent.webp,Aset statis atau potret,326 x 327,326 x 327,,,,,0,0,0,0,32956,32956
+MADU_E4_BASE,madu_e4_base-transparent.webp,Aset statis atau potret,329 x 333,329 x 333,,,,,0,0,0,0,33502,33502
+MADU_E5_BASE,madu_e5_base-transparent.webp,Aset statis atau potret,314 x 372,314 x 372,,,,,0,0,0,0,36124,36124
+MADU_E6_BASE,madu_e6_base-transparent.webp,Aset statis atau potret,357 x 389,357 x 389,,,,,0,0,0,0,37970,37970
+MADU_E0_ATLAS,madu_e0_atlas.webp,Atlas dari sumber resolusi tinggi dengan gerak bagian tubuh,1440 x 2592,3827 x 2181,103,263,104,256,7,7,8,8,1133290,3193720
+MADU_E1_ATLAS,madu_e1_atlas.webp,Atlas dari sumber resolusi tinggi dengan gerak bagian tubuh,1440 x 2592,3781 x 2679,103,264,104,256,7,7,8,8,1323028,3959100
+MADU_E2_ATLAS,madu_e2_atlas.webp,Atlas dari sumber resolusi tinggi dengan gerak bagian tubuh,1440 x 2592,3836 x 2971,93,263,93,260,7,7,8,8,1169522,4081818
+MADU_E3_ATLAS,madu_e3_atlas.webp,Atlas dari sumber resolusi tinggi dengan gerak bagian tubuh,1440 x 2592,3838 x 2451,103,263,104,261,7,7,8,8,1276002,3826694
+MADU_E4_ATLAS,madu_e4_atlas.webp,Atlas dari sumber resolusi tinggi dengan gerak bagian tubuh,1440 x 2592,3843 x 2460,103,264,104,264,7,7,8,8,1253728,3809342
+MADU_E5_ATLAS,madu_e5_atlas.webp,Atlas dari sumber resolusi tinggi dengan gerak bagian tubuh,1440 x 2592,3843 x 2184,103,263,104,255,7,7,8,8,1124356,3591602
+MADU_E6_ATLAS,madu_e6_atlas.webp,Atlas dari sumber resolusi tinggi dengan gerak bagian tubuh,1440 x 2592,3828 x 2414,102,263,104,259,7,7,8,8,1171736,3578236
+REGIONAL_PROPS,regional_props_atlas.webp,Resolusi sumber lebih tinggi dan animasi artikulasi bila relevan,720 x 1620,2919 x 1082,155.5,285.0,,,0,0,0,0,512118,1397148
+REGIONAL_ICONS,regional_icons_atlas.webp,Resolusi sumber lebih tinggi dan animasi artikulasi bila relevan,512 x 384,2958 x 260,110.0,254.0,,,0,0,0,0,73010,302454
+COSMETICS,cosmetics_atlas.webp,Resolusi sumber lebih tinggi dan animasi artikulasi bila relevan,512 x 256,2049 x 263,109.0,257.0,,,0,0,0,0,53084,254348
+NPC_IDLE,npc_idle_atlas.webp,Resolusi sumber lebih tinggi dan animasi artikulasi bila relevan,1152 x 576,2681 x 553,102.0,267.0,,,0,0,0,0,179928,697428
+ENEMY_KUTU,enemy_kutu.webp,Resolusi sumber lebih tinggi dan animasi artikulasi bila relevan,1152 x 1008,3539 x 756,97.0,245.0,,,0,0,8,8,324290,1199136
+ENEMY_NGENGAT,enemy_ngengat.webp,Resolusi sumber lebih tinggi dan animasi artikulasi bila relevan,1152 x 1152,3450 x 766,95,248,,,0,0,8,5,464742,1396698
+ENEMY_BUNGA,enemy_bunga.webp,Resolusi sumber lebih tinggi dan animasi artikulasi bila relevan,1152 x 864,3468 x 746,98.5,251.5,,,0,0,6,4,330662,1095204
+ENEMY_GOLEM,enemy_golem.webp,Resolusi sumber lebih tinggi dan animasi artikulasi bila relevan,1152 x 1008,3521 x 765,99.0,246.5,,,0,0,8,8,447914,1577606
+ENEMY_BAYANG,enemy_bayang.webp,Resolusi sumber lebih tinggi dan animasi artikulasi bila relevan,1152 x 1296,3519 x 957,96.5,243.0,,,0,0,8,8,525000,1502606
+ENEMY_KUMBANG_EXTRA,enemy_kumbang_extra.webp,Resolusi sumber lebih tinggi dan animasi artikulasi bila relevan,1152 x 432,3455 x 295,94,245,,,0,0,0,0,141560,336484
+ENEMY_SIPUT_EXTRA,enemy_siput_extra.webp,Resolusi sumber lebih tinggi dan animasi artikulasi bila relevan,1152 x 432,3518 x 503,85,245,,,0,0,0,0,129112,358340
+BOSS_NAGA_LUMPUR,boss_naga_lumpur.webp,Resolusi sumber lebih tinggi dan animasi artikulasi bila relevan,1536 x 1536,3225 x 1715,112.5,344.0,,,0,0,0,0,795296,2913620
+BOSS_KUMBANG_ARANG,boss_kumbang_arang.webp,Resolusi sumber lebih tinggi dan animasi artikulasi bila relevan,1536 x 1536,3550 x 1295,123.0,327.0,,,0,0,0,0,827208,2482236
+BOSS_LURUH,boss_luruh.webp,Resolusi sumber lebih tinggi dan animasi artikulasi bila relevan,1536 x 1728,3406 x 1333,139.0,332.0,,,0,0,0,0,1220570,2756772
+BOSS_RANTING_EXTRA,boss_ranting_extra.webp,Resolusi sumber lebih tinggi dan animasi artikulasi bila relevan,1536 x 768,3302 x 614,133,306,,,0,0,0,0,331426,561636
+FX_PUZZLE,puzzle_fx_atlas.webp,Resolusi sumber lebih tinggi dan animasi artikulasi bila relevan,1440 x 1440,2839 x 1254,63.0,145.0,,,0,0,0,0,428428,1611636
+GROUND_CANOPY,ground_canopy.webp,Aset statis atau potret,512 x 512,512 x 512,,,,,0,0,0,0,59322,59322
+GROUND_RIVER,ground_river.webp,Aset statis atau potret,512 x 512,512 x 512,,,,,0,0,0,0,42798,42798
+GROUND_EMBER,ground_ember.webp,Aset statis atau potret,512 x 512,512 x 512,,,,,0,0,0,0,39458,39458
+GROUND_WITHER,ground_wither.webp,Aset statis atau potret,512 x 512,512 x 512,,,,,0,0,0,0,47590,47590
+GROUND_WATER,ground_water.webp,Aset statis atau potret,512 x 512,512 x 512,,,,,0,0,0,0,60988,60988
+GROUND_ICE,ground_ice.webp,Aset statis atau potret,512 x 512,512 x 512,,,,,0,0,0,0,75754,75754
+GROUND_THORNS,ground_thorns.webp,Aset statis atau potret,512 x 512,512 x 512,,,,,0,0,0,0,63734,63734
+GROUND_HEAT,ground_heat.webp,Aset statis atau potret,512 x 512,512 x 512,,,,,0,0,0,0,61646,61646

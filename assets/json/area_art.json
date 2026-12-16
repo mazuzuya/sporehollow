@@ -1,0 +1,122 @@
+{
+  "A01": {
+    "size": [20, 14],
+    "ground": "moss",
+    "surfaces": [],
+    "props": [["restored_sapling",17.5,5.2,0.94],["pool_reeds",2.8,5.8,0.6]]
+  },
+  "A02": {
+    "size": [24, 16],
+    "ground": "moss",
+    "surfaces": [["water",10.35,3,3.25,1.65,0.8,"oval"]],
+    "props": [["pool_reeds",10.5,3.7,0.65],["pool_reeds",13.4,4.45,0.7]]
+  },
+  "A03": {
+    "size": [18, 14],
+    "ground": "moss",
+    "surfaces": [],
+    "props": [["cap_gate_pillar",6.9,2.5,1.1],["cap_gate_pillar",11.1,2.5,1.1]]
+  },
+  "A04": {
+    "size": [24, 18],
+    "ground": "river",
+    "surfaces": [["water",5.3,3.3,13,11,0.9,"oval"]],
+    "props": [["lotus_dish",7.5,11.5,1],["lotus_dish",12.3,6,1],["lotus_dish",17,9,1],["moonstone",17.8,4.4,1.5],["pool_reeds",6,5.5,1],["pool_reeds",16,14,1.1],["moon_boulder",20.4,3.2,1.4],["NPC_IDLE/dewy",5,12,1.5]]
+  },
+  "A05": {
+    "size": [24, 18],
+    "ground": "stone",
+    "surfaces": [],
+    "props": [["cave_crystals",2.7,5.5,1.02],["cave_crystals",20.8,5.1,1.12]]
+  },
+  "A06": {
+    "size": [20, 14],
+    "ground": "canopy",
+    "surfaces": [],
+    "props": [["restored_sapling",3.5,4.7,1.02],["pool_reeds",18.1,7.4,0.65]]
+  },
+  "A07": {
+    "size": [16, 13],
+    "ground": "stone",
+    "surfaces": [],
+    "props": [["thorn_shrub",2.2,3.2,0.65],["thorn_shrub",13.8,3.2,0.65]]
+  },
+  "A08": {
+    "size": [24, 18],
+    "ground": "canopy",
+    "surfaces": [["stone",6,2.5,12,6,0.75,"rect"]],
+    "props": [["greenhouse_glass",7,4.8,2.2],["greenhouse_glass",17,4.8,2.2],["mirror",7.6,11,1.3],["mirror",15.8,9.8,1.3],["fungal_steps",19,7.2,1.5],["WORLD_PROPS/flowers",12,5,1.1],["NPC_IDLE/tika",16,14,1.5]]
+  },
+  "A09": {
+    "size": [18, 17],
+    "ground": "stone",
+    "surfaces": [],
+    "props": [["cap_gate_pillar",2,4.5,1.2],["cap_gate_pillar",16,4.5,1.2]]
+  },
+  "A10": {
+    "size": [28, 20],
+    "ground": "river",
+    "surfaces": [["water",10,0,8,20,1,"rect"]],
+    "props": [["sluice_gate",9.1,5.8,1.9],["sluice_gate",19,5.8,1.9],["raft",13.8,13.1,1.4],["bridge_folded",18.6,10.2,1.5],["valve",21,16.5,1.15],["pool_reeds",9,16,1.2],["waterfall_edge",20,4.3,1.35]]
+  },
+  "A11": {
+    "size": [22, 17],
+    "ground": "river",
+    "surfaces": [],
+    "props": [["echo_pillar",6,7.2,2],["echo_pillar",10,5.2,2],["echo_pillar",14,5.2,2],["echo_pillar",18,7.2,2],["cave_crystals",2.5,4,1.6],["cave_crystals",20,11,1.5],["cap_gate_pillar",12,2.2,1.75]]
+  },
+  "A12": {
+    "size": [24, 18],
+    "ground": "ember",
+    "surfaces": [["thorns",5,5,14,7,0.75,"rect"]],
+    "props": [["thorn_shrub",3.3,5.2,1.45],["thorn_shrub",21.2,7.5,1.45],["basalt_pillar",4.4,11.1,1.8],["basalt_pillar",19.6,11.1,1.8],["OBJECTS_A/lantern",6,15,1.35]]
+  },
+  "A13": {
+    "size": [28, 20],
+    "ground": "water",
+    "surfaces": [["river",2,3,9,8,1,"oval"],["river",16,3,10,9,1,"oval"],["river",7.5,12.5,13,7.5,1,"oval"]],
+    "props": [["valve",5.8,7.2,1.6],["valve",22.2,8.1,1.6],["bridge_open",13.8,9.3,1.45],["bridge_open",16.6,14,1.45],["OBJECTS_A/kuncup",8.8,17.2,1.6],["OBJECTS_A/lantern",18.8,18.4,1.25]]
+  },
+  "A14": {
+    "size": [28, 20],
+    "ground": "ember",
+    "surfaces": [],
+    "props": [["rail_straight",8.5,12.5,0.85],["rail_curve",12.8,10.1,0.85],["rail_straight",17.3,8.2,0.85],["track_switch",8.5,13.7,1.05],["track_switch",12.8,11.3,1.05],["track_switch",17.3,9.4,1.05],["mine_cart",5.7,14.5,1.35],["mine_cart",8.5,16.8,1.35],["root_lift",20.5,4.4,1.8],["basalt_pillar",25.5,6.7,2]]
+  },
+  "A15": {
+    "size": [24, 18],
+    "ground": "river",
+    "surfaces": [["water",8,5,9,5,0.78,"oval"]],
+    "props": [["drizzle_engine",12.5,7.8,2.25],["pressure_meter",12.5,11.5,1.3],["valve",6,7.6,1.25],["valve",19,8.7,1.25],["steam_chimney",17.8,4.2,1.8],["NPC_IDLE/koru",17,12.8,1.5]]
+  },
+  "A16": {
+    "size": [28, 20],
+    "ground": "ember",
+    "surfaces": [["heat",7,3.6,14,10,0.9,"oval"],["ice",3,9.8,4,3,0.8,"oval"],["ice",21,9.8,4,3,0.8,"oval"]],
+    "props": [["vent_pedal",8.4,11,1.1],["vent_pedal",20.5,11,1.1],["root_lift",25.8,5.6,1.7],["basalt_pillar",5.4,4.9,2],["basalt_pillar",22.7,4.9,2],["OBJECTS_A/kuncup",7.7,17,1.5]]
+  },
+  "A17": {
+    "size": [24, 18],
+    "ground": "ice",
+    "surfaces": [["stone",3,11.8,6,4,0.95,"oval"],["stone",10,7.8,5.4,3.6,0.95,"oval"],["stone",16.5,3.8,5.4,3.6,0.95,"oval"]],
+    "props": [["mirror",6,13.5,1.35],["mirror",12.6,9.8,1.35],["mirror",19.4,5.6,1.35],["ice_disk",10.2,12,1],["wax_stalagmites",21.6,7.8,1.6],["candle_lamp",21.4,4.6,1.3],["NPC_IDLE/suri",18.4,7.4,1.5]]
+  },
+  "A18": {
+    "size": [24, 18],
+    "ground": "wither",
+    "surfaces": [["stone",5.5,5.4,13,7,0.9,"rect"]],
+    "props": [["cap_gate_pillar",8.5,3.9,2],["cap_gate_pillar",15.5,3.9,2],["OBJECTS_A/plate",8,8.4,0.7],["OBJECTS_A/plate",12,8.4,0.7],["OBJECTS_A/plate",16,8.4,0.7],["OBJECTS_A/plate",12,12.4,0.7],["OBJECTS_A/lever_off",12,6.6,1.05],["OBJECTS_A/lantern",19.5,4.2,1.2]]
+  },
+  "A19": {
+    "size": [26, 20],
+    "ground": "wither",
+    "surfaces": [["stone",3,3,20,14,0.82,"rect"]],
+    "props": [["cap_gate_pillar",8,8,2],["cap_gate_pillar",18,8,2],["withered_snag",3.2,6.8,1.65],["withered_snag",22.8,6.8,1.65],["OBJECTS_A/lantern",8,17.5,1.3],["OBJECTS_A/kuncup",17.5,3.3,1.6]]
+  },
+  "A20": {
+    "size": [28, 22],
+    "ground": "wither",
+    "surfaces": [["stone",4.2,2.5,19.6,14.6,0.78,"oval"]],
+    "props": [["forest_heart",14,4.4,3.2],["obelisk",8,9.2,1.9],["obelisk",14,12.2,1.9],["obelisk",20,9.2,1.9],["withered_snag",4,6.5,2.3],["withered_snag",24,6.5,2.3],["OBJECTS_A/lantern",19,18,1.35],["OBJECTS_A/kuncup",8.3,18,1.6]]
+  }
+}

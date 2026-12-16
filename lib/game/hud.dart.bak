@@ -1,0 +1,1415 @@
+// Flutter interface: HUD, touch controls (floating joystick + action pad),
+// keyboard input and the overlay screens.
+import 'dart:math' as math;
+
+import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
+import 'package:flutter/services.dart';
+import 'package:google_fonts/google_fonts.dart';
+
+import 'data/areas.dart';
+import 'data/families.dart';
+import 'game.dart';
+import 'render.dart';
+import 'sprites.dart';
+import 'state.dart';
+
+// ---------- palette ----------
+const Color kInk = Color(0xFF4A2F17);
+const Color kInkSoft = Color(0xFF7A5634);
+const Color kCream = Color(0xFFF7EAD0);
+const Color kMoss = Color(0xFF6F8A2E);
+const Color kWoodLine = Color(0xFF8F6A3C);
+
+TextStyle display(double size, {Color color = kInk, FontWeight weight = FontWeight.w800, double height = 1.15}) =>
+    GoogleFonts.fraunces(fontSize: size, fontWeight: weight, color: color, height: height);
+TextStyle body(double size, {Color color = kInk, FontWeight weight = FontWeight.w600, double height = 1.35}) =>
+    GoogleFonts.nunito(fontSize: size, fontWeight: weight, color: color, height: height);
+
+double clampd(double lo, double v, double hi) => math.max(lo, math.min(hi, v));
+
+const ColorFilter _grayscale = ColorFilter.matrix(<double>[
+  0.2126, 0.7152, 0.0722, 0, 0, //
+  0.2126, 0.7152, 0.0722, 0, 0, //
+  0.2126, 0.7152, 0.0722, 0, 0, //
+  0, 0, 0, 1, 0,
+]);
+// grayscale(0.8) brightness(0.85)
+const ColorFilter _dimmed = ColorFilter.matrix(<double>[
+  0.85 * (0.2 + 0.8 * 0.2126), 0.85 * 0.8 * 0.7152, 0.85 * 0.8 * 0.0722, 0, 0, //
+  0.85 * 0.8 * 0.2126, 0.85 * (0.2 + 0.8 * 0.7152), 0.85 * 0.8 * 0.0722, 0, 0, //
+  0.85 * 0.8 * 0.2126, 0.85 * 0.8 * 0.7152, 0.85 * (0.2 + 0.8 * 0.0722), 0, 0, //
+  0, 0, 0, 1, 0,
+]);
+
+// ---------- sprite-backed widgets ----------
+class SpriteIcon extends StatelessWidget {
+  final Sprites sprites;
+  final String sheet;
+  final String name;
+  final double size;
+  final double opacity;
+  final bool gray;
+  const SpriteIcon(this.sprites, this.name,
+      {super.key, this.sheet = 'UI_ICONS', required this.size, this.opacity = 1, this.gray = false});
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+        width: size,
+        height: size,
+        child: CustomPaint(painter: _IconPainter(sprites, sheet, name, opacity, gray ? _grayscale : null)),
+      );
+}
+
+class _IconPainter extends CustomPainter {
+  final Sprites sprites;
+  final String sheet, name;
+  final double opacity;
+  final ColorFilter? filter;
+  _IconPainter(this.sprites, this.sheet, this.name, this.opacity, this.filter);
+  @override
+  void paint(Canvas canvas, Size size) {
+    final s = math.min(size.width, size.height);
+    sprites.drawIcon(canvas, sheet, name,
+        Rect.fromLTWH((size.width - s) / 2, (size.height - s) / 2, s, s),
+        alpha: opacity, filter: filter);
+  }
+
+  @override
+  bool shouldRepaint(covariant _IconPainter old) =>
+      old.name != name || old.opacity != opacity || old.sheet != sheet || old.filter != filter;
+}
+
+Widget portrait(Sprites sprites, Family fam, int rank, {double? width, double? height}) {
+  final img = sprites.images['${fam.key}_E${rank}_BASE'];
+  if (img == null) return SizedBox(width: width, height: height);
+  return SizedBox(width: width, height: height, child: RawImage(image: img, fit: BoxFit.contain, filterQuality: FilterQuality.medium));
+}
+
+class _FormPreview extends CustomPainter {
+  final Sprites sprites;
+  final PlayerAnim animation;
+  final double elapsed;
+
+  _FormPreview(this.sprites, this.animation, this.elapsed);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final anim = animation.anim;
+    final step = (elapsed * anim.fps).floor();
+    final index = anim.loop ? step % anim.frames.length : step.clamp(0, anim.frames.length - 1);
+    final scale = math.min(size.height * 0.72, size.width * 0.56) / animation.height;
+    sprites.drawAnchored(canvas, animation.key, anim.frames[index], size.width / 2, size.height * 0.87, scale);
+  }
+
+  @override
+  bool shouldRepaint(covariant _FormPreview oldDelegate) =>
+      oldDelegate.elapsed != elapsed || oldDelegate.animation.key != animation.key || oldDelegate.animation.anim != animation.anim;
+}
+
+// ---------- root widget ----------
+class GameView extends StatefulWidget {
+  const GameView({super.key});
+  @override
+  State<GameView> createState() => _GameViewState();
+}
+
+class _GameViewState extends State<GameView> with SingleTickerProviderStateMixin {
+  final Game game = Game();
+  late final Ticker _ticker;
+  Duration _last = Duration.zero;
+  final FocusNode _focus = FocusNode();
+  final Set<LogicalKeyboardKey> _held = {};
+  // joystick
+  int? _stickId;
+  Offset? _origin;
+  Offset _knob = Offset.zero;
+  Offset? _basePos;
+
+  static final Map<LogicalKeyboardKey, String> _keymap = {
+    LogicalKeyboardKey.keyJ: 'attack',
+    LogicalKeyboardKey.keyK: 'dodge',
+    LogicalKeyboardKey.space: 'jump',
+    LogicalKeyboardKey.keyL: 'skill',
+    LogicalKeyboardKey.keyE: 'interact',
+    LogicalKeyboardKey.keyH: 'heal',
+    LogicalKeyboardKey.enter: 'interact',
+  };
+
+  @override
+  void initState() {
+    super.initState();
+    game.clearInput = _clearInput;
+    game.boot();
+    _ticker = createTicker((elapsed) {
+      final dt = _last == Duration.zero ? 0.0 : (elapsed - _last).inMicroseconds / 1e6;
+      _last = elapsed;
+      if (game.state.loaded) game.update(math.min(dt, 0.05));
+    })
+      ..start();
+  }
+
+  @override
+  void dispose() {
+    _ticker.dispose();
+    _focus.dispose();
+    game.dispose();
+    super.dispose();
+  }
+
+  void _clearInput() {
+    _held.clear();
+    _keyAxis();
+    game.state.input.queued.clear();
+    if (_stickId != null) _stickUp();
+  }
+
+  void _keyAxis() {
+    bool h(LogicalKeyboardKey a, LogicalKeyboardKey b) => _held.contains(a) || _held.contains(b);
+    final x = (h(LogicalKeyboardKey.keyD, LogicalKeyboardKey.arrowRight) ? 1 : 0) -
+        (h(LogicalKeyboardKey.keyA, LogicalKeyboardKey.arrowLeft) ? 1 : 0);
+    final y = (h(LogicalKeyboardKey.keyS, LogicalKeyboardKey.arrowDown) ? 1 : 0) -
+        (h(LogicalKeyboardKey.keyW, LogicalKeyboardKey.arrowUp) ? 1 : 0);
+    game.state.input.kx = x.toDouble();
+    game.state.input.ky = y.toDouble();
+  }
+
+  KeyEventResult _onKey(FocusNode node, KeyEvent e) {
+    if (e is KeyRepeatEvent) return KeyEventResult.handled;
+    final k = e.logicalKey;
+    if (e is KeyDownEvent) {
+      if (k == LogicalKeyboardKey.escape || k == LogicalKeyboardKey.keyP) {
+        game.togglePause();
+        return KeyEventResult.handled;
+      }
+      _held.add(k);
+      _keyAxis();
+      final a = _keymap[k];
+      if (a != null) {
+        game.queueAction(a);
+        return KeyEventResult.handled;
+      }
+    } else if (e is KeyUpEvent) {
+      _held.remove(k);
+      _keyAxis();
+    }
+    return KeyEventResult.ignored;
+  }
+
+  // ---------- joystick ----------
+  double _cq(Size s) => math.min(s.width, s.height) / 100;
+  double _baseSize(Size s) => clampd(96, 28 * _cq(s), 150);
+
+  void _setStick(Offset d, double baseSize) {
+    final r = baseSize * 0.42;
+    final len = d.distance;
+    final k = len > r ? r / len : 1.0;
+    _knob = d * k;
+    final m = math.min(1.0, len / r);
+    game.state.input.sx = len > 4 ? (d.dx / len) * m : 0;
+    game.state.input.sy = len > 4 ? (d.dy / len) * m : 0;
+  }
+
+  void _stickDown(PointerDownEvent e, Size frame) {
+    if (_stickId != null) return;
+    _stickId = e.pointer;
+    _origin = e.position;
+    _basePos = e.localPosition;
+    _setStick(Offset.zero, _baseSize(frame));
+    _focus.requestFocus();
+    setState(() {});
+  }
+
+  void _stickMove(PointerMoveEvent e, Size frame) {
+    if (e.pointer != _stickId) return;
+    _setStick(e.position - _origin!, _baseSize(frame));
+  }
+
+  void _stickUp() {
+    _stickId = null;
+    _basePos = null;
+    _knob = Offset.zero;
+    game.state.input.sx = 0;
+    game.state.input.sy = 0;
+    if (mounted) setState(() {});
+  }
+
+  // ---------- build ----------
+  @override
+  Widget build(BuildContext context) {
+    return Focus(
+      focusNode: _focus,
+      autofocus: true,
+      onKeyEvent: _onKey,
+      child: ColoredBox(
+        color: const Color(0xFF26321A),
+        child: LayoutBuilder(builder: (context, c) {
+          final frame = Size(c.maxWidth, c.maxHeight);
+          final safe = MediaQuery.of(context).padding;
+          return AnimatedBuilder(
+            animation: game,
+            builder: (context, _) {
+              final st = game.state;
+              if (!st.loaded) {
+                return Center(child: Text('Menumbuhkan hutan…', style: display(clampd(16, 5 * _cq(frame), 26), color: kCream)));
+              }
+              final uiOn = !(st.screen == 'title' || st.screen == 'select');
+              return Stack(children: [
+                Positioned.fill(child: CustomPaint(painter: GamePainter(game))),
+                if (uiOn) _stickZone(frame, safe),
+                if (uiOn) Positioned.fill(child: Padding(padding: safe, child: _Hud(game: game, frame: frame))),
+                if (st.screen != null || game.confirmDeleteSlot != null)
+                  Positioned.fill(child: _Overlay(game: game, frame: frame, safe: safe)),
+              ]);
+            },
+          );
+        }),
+      ),
+    );
+  }
+
+  Widget _stickZone(Size frame, EdgeInsets safe) {
+    final cq = _cq(frame);
+    final bs = _baseSize(frame);
+    final zoneW = frame.width * 0.52;
+    final zoneH = frame.height * 0.62;
+    final inset = clampd(14, 6 * cq, 36);
+    Offset center;
+    if (_basePos != null) {
+      center = _basePos!;
+    } else {
+      center = Offset(safe.left + inset + bs / 2, zoneH - (safe.bottom + inset) - bs / 2);
+    }
+    return Positioned(
+      left: 0,
+      bottom: 0,
+      width: zoneW,
+      height: zoneH,
+      child: Listener(
+        behavior: HitTestBehavior.opaque,
+        onPointerDown: (e) => _stickDown(e, frame),
+        onPointerMove: (e) => _stickMove(e, frame),
+        onPointerUp: (e) {
+          if (e.pointer == _stickId) _stickUp();
+        },
+        onPointerCancel: (e) {
+          if (e.pointer == _stickId) _stickUp();
+        },
+        child: Stack(clipBehavior: Clip.none, children: [
+          Positioned(
+            left: center.dx - bs / 2,
+            top: center.dy - bs / 2,
+            width: bs,
+            height: bs,
+            child: IgnorePointer(
+              child: Container(
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  gradient: RadialGradient(colors: [
+                    const Color.fromRGBO(250, 240, 215, 0.35),
+                    const Color.fromRGBO(250, 240, 215, 0.18),
+                  ]),
+                  border: Border.all(color: const Color.fromRGBO(250, 240, 215, 0.6), width: 3),
+                ),
+                alignment: Alignment.center,
+                child: Transform.translate(
+                  offset: _knob,
+                  child: Container(
+                    width: bs * 0.44,
+                    height: bs * 0.44,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      gradient: const RadialGradient(
+                          center: Alignment(-0.2, -0.3), colors: [Color(0xFFFBF1DC), Color(0xFFDCC497)]),
+                      border: Border.all(color: kWoodLine, width: 2),
+                      boxShadow: const [BoxShadow(color: Color.fromRGBO(70, 45, 20, 0.4), offset: Offset(0, 3))],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ]),
+      ),
+    );
+  }
+}
+
+// ---------- HUD ----------
+class _Hud extends StatelessWidget {
+  final Game game;
+  final Size frame;
+  const _Hud({required this.game, required this.frame});
+
+  @override
+  Widget build(BuildContext context) {
+    final st = game.state;
+    if (st.world == null) return const SizedBox.shrink();
+    final sp = game.sprites;
+    final cq = math.min(frame.width, frame.height) / 100;
+    final p = st.player;
+    final edge = clampd(6, 2 * cq, 12);
+    final playing = st.screen == null || st.screen == 'dialog';
+    final label = playing && st.targetLabel.isNotEmpty ? st.targetLabel : '';
+    final b = st.w.boss;
+    final showBoss = b != null && b.active && b.hp > 0;
+    final enc = st.w.encounter;
+    final bannerText = (st.banner != null && st.banner!.t > 0)
+        ? st.banner!.text
+        : (enc != null && enc.active && enc.pause > 0)
+            ? 'Gelombang ${enc.wave + 2} · ${enc.pause.ceil()}'
+            : '';
+    final toastText = (st.toast != null && st.toast!.t > 0) ? st.toast!.text : '';
+    final heart = clampd(28, 8 * cq, 44);
+    final roundSize = clampd(44, 11 * cq, 58);
+    final roundGap = clampd(6, 2 * cq, 12);
+    final padSize = clampd(200, 50 * cq, 300);
+    final padEdge = clampd(6, 2 * cq, 14);
+
+    return LayoutBuilder(builder: (context, c) {
+      return Stack(clipBehavior: Clip.none, children: [
+        // top row
+        Positioned(
+          top: edge,
+          left: edge,
+          right: edge,
+          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            IgnorePointer(
+              child: Container(
+                padding: EdgeInsets.fromLTRB(clampd(4, 1.2 * cq, 8), clampd(4, 1.2 * cq, 8), clampd(8, 2.4 * cq, 16),
+                    clampd(4, 1.2 * cq, 8)),
+                decoration: BoxDecoration(
+                  gradient: const LinearGradient(
+                      begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFFF9EED7), Color(0xFFECD8AE)]),
+                  border: Border.all(color: kWoodLine, width: 2),
+                  borderRadius: const BorderRadius.horizontal(left: Radius.circular(999), right: Radius.circular(40)),
+                  boxShadow: const [BoxShadow(color: Color.fromRGBO(70, 45, 20, 0.35), offset: Offset(0, 3))],
+                ),
+                child: Row(mainAxisSize: MainAxisSize.min, children: [
+                  SpriteIcon(sp, 'heart', size: heart),
+                  SizedBox(width: clampd(4, 1.4 * cq, 10)),
+                  ConstrainedBox(
+                    constraints: BoxConstraints(minWidth: clampd(96, 30 * cq, 170)),
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+                      Text('${p.hp.ceil()} / ${st.maxHp}', style: display(clampd(14, 4.2 * cq, 21), height: 1.1)),
+                      const SizedBox(height: 3),
+                      SizedBox(
+                        width: clampd(96, 30 * cq, 170),
+                        height: clampd(7, 1.8 * cq, 11),
+                        child: Container(
+                          decoration: BoxDecoration(
+                            color: const Color(0xFF6B4A2A),
+                            borderRadius: BorderRadius.circular(99),
+                            border: Border.all(color: const Color(0xFF5A3A1E), width: 1),
+                          ),
+                          clipBehavior: Clip.antiAlias,
+                          alignment: Alignment.centerLeft,
+                          child: FractionallySizedBox(
+                            widthFactor: (p.hp / st.maxHp).clamp(0.0, 1.0),
+                            heightFactor: 1,
+                            child: Container(
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(99),
+                                gradient: const LinearGradient(
+                                    begin: Alignment.topCenter,
+                                    end: Alignment.bottomCenter,
+                                    colors: [Color(0xFFFF9A7D), Color(0xFFD9503A)]),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 3),
+                      Row(mainAxisSize: MainAxisSize.min, children: [
+                        for (int i = 0; i < 3; i++)
+                          Padding(
+                            padding: EdgeInsets.only(right: clampd(2, 0.8 * frame.width / 100, 6)),
+                            child: SpriteIcon(sp, 'charge',
+                                size: clampd(14, 4 * cq, 20), opacity: i < p.charges ? 1 : 0.25, gray: i >= p.charges),
+                          ),
+                      ]),
+                    ]),
+                  ),
+                ]),
+              ),
+            ),
+            const Spacer(),
+            Tooltip(
+              message: 'Mode Uji',
+              child: _RoundBtn(size: roundSize, onTap: () => game.uiAction('opentrial'),
+                  child: _MoneyIcon(size: roundSize * 0.67)),
+            ),
+            SizedBox(width: roundGap),
+            _RoundBtn(size: roundSize, onTap: game.openJournal, child: SpriteIcon(sp, 'map', size: roundSize * 0.62)),
+            SizedBox(width: roundGap),
+            _RoundBtn(size: roundSize, onTap: game.openPause, child: SpriteIcon(sp, 'pause', size: roundSize * 0.62)),
+          ]),
+        ),
+        // boss bar
+        if (showBoss)
+          Positioned(
+            top: edge + clampd(56, 15 * cq, 80),
+            left: 0,
+            right: 0,
+            child: IgnorePointer(
+              child: Center(
+                child: SizedBox(
+                  width: math.min(c.maxWidth * 0.78, 420),
+                  child: Column(mainAxisSize: MainAxisSize.min, children: [
+                    Text('Penjaga Ranting',
+                        style: display(clampd(13, 3.8 * cq, 19), color: kCream).copyWith(
+                            shadows: const [Shadow(color: Color.fromRGBO(40, 20, 10, 0.8), offset: Offset(0, 2))])),
+                    const SizedBox(height: 3),
+                    Container(
+                      height: clampd(9, 2.2 * cq, 13),
+                      decoration: BoxDecoration(
+                        color: const Color.fromRGBO(40, 25, 10, 0.8),
+                        border: Border.all(color: const Color(0xFFC9A66B), width: 2),
+                        borderRadius: BorderRadius.circular(99),
+                      ),
+                      clipBehavior: Clip.antiAlias,
+                      alignment: Alignment.centerLeft,
+                      child: FractionallySizedBox(
+                        widthFactor: (b.hp / b.maxHp).clamp(0.0, 1.0),
+                        heightFactor: 1,
+                        child: const DecoratedBox(
+                          decoration: BoxDecoration(
+                              gradient: LinearGradient(
+                                  begin: Alignment.topCenter,
+                                  end: Alignment.bottomCenter,
+                                  colors: [Color(0xFFB5E37A), Color(0xFF5F9A2A)])),
+                        ),
+                      ),
+                    ),
+                  ]),
+                ),
+              ),
+            ),
+          ),
+        // banner
+        if (bannerText.isNotEmpty)
+          Positioned(
+            top: c.maxHeight * 0.24,
+            left: 0,
+            right: 0,
+            child: IgnorePointer(
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(maxWidth: c.maxWidth * 0.88),
+                  child: Container(
+                    padding: EdgeInsets.symmetric(
+                        horizontal: 1.1 * clampd(17, 5.5 * cq, 32), vertical: 0.35 * clampd(17, 5.5 * cq, 32)),
+                    decoration: BoxDecoration(
+                      color: const Color.fromRGBO(249, 238, 215, 0.94),
+                      border: Border.all(color: kWoodLine, width: 2),
+                      borderRadius: BorderRadius.circular(16),
+                      boxShadow: const [BoxShadow(color: Color.fromRGBO(70, 45, 20, 0.35), offset: Offset(0, 4))],
+                    ),
+                    child: Text(bannerText, textAlign: TextAlign.center, style: display(clampd(17, 5.5 * cq, 32), height: 1.2)),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        // toast
+        if (toastText.isNotEmpty)
+          Positioned(
+            bottom: padSize + 12,
+            left: 0,
+            right: 0,
+            child: IgnorePointer(
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(maxWidth: c.maxWidth * 0.9),
+                  child: Container(
+                    padding: EdgeInsets.symmetric(
+                        horizontal: 0.9 * clampd(13, 3.8 * cq, 17), vertical: 0.4 * clampd(13, 3.8 * cq, 17)),
+                    decoration: BoxDecoration(
+                        color: const Color.fromRGBO(58, 38, 20, 0.88), borderRadius: BorderRadius.circular(12)),
+                    child: Text(toastText,
+                        textAlign: TextAlign.center,
+                        style: body(clampd(13, 3.8 * cq, 17), color: kCream, weight: FontWeight.w800, height: 1.25)),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        // action pad
+        Positioned(
+          right: padEdge,
+          bottom: padEdge,
+          width: padSize,
+          height: padSize,
+          child: _Pad(game: game, size: padSize, cq: cq, label: label, frameWidth: frame.width),
+        ),
+      ]);
+    });
+  }
+}
+
+class _RoundBtn extends StatelessWidget {
+  final Widget child;
+  final double size;
+  final VoidCallback onTap;
+  const _RoundBtn({required this.child, required this.size, required this.onTap});
+  @override
+  Widget build(BuildContext context) => GestureDetector(
+        onTap: onTap,
+        child: Container(
+          width: size,
+          height: size,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            border: Border.all(color: kWoodLine, width: 2),
+            gradient: const RadialGradient(center: Alignment(-0.2, -0.3), colors: [Color(0xFFFBF1DC), Color(0xFFE4CD9F)]),
+            boxShadow: const [BoxShadow(color: Color.fromRGBO(70, 45, 20, 0.4), offset: Offset(0, 3))],
+          ),
+          alignment: Alignment.center,
+          child: child,
+        ),
+      );
+}
+
+class _MoneyIcon extends StatelessWidget {
+  final double size;
+  const _MoneyIcon({required this.size});
+
+  @override
+  Widget build(BuildContext context) => Icon(Icons.monetization_on_rounded,
+      size: size, color: const Color(0xFFA66B19));
+}
+
+class _Pad extends StatelessWidget {
+  final Game game;
+  final double size, cq, frameWidth;
+  final String label;
+  const _Pad({required this.game, required this.size, required this.cq, required this.label, required this.frameWidth});
+
+  @override
+  Widget build(BuildContext context) {
+    final p = game.state.player;
+    final sp = game.sprites;
+    Widget btn(String action, String icon, double wPct, double rightPct, double bottomPct,
+        {bool attack = false, int? count, bool dim = false}) {
+      final w = size * wPct;
+      return Positioned(
+        right: size * rightPct,
+        bottom: size * bottomPct,
+        width: w,
+        height: w,
+        child: _ActBtn(
+          onPress: () => game.queueAction(action),
+          builder: (pressed) {
+            Widget face = Container(
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: attack
+                    ? const RadialGradient(center: Alignment(-0.1, -0.2), colors: [Color(0xFF8C6F9E), Color(0xFF5B4570)])
+                    : const RadialGradient(center: Alignment(-0.2, -0.3), colors: [Color(0xFFFBF1DC), Color(0xFFE2C99A)]),
+                border: Border.all(color: attack ? const Color(0xFFE9C77D) : kWoodLine, width: attack ? 3 : 2),
+                boxShadow: [
+                  if (attack) const BoxShadow(color: Color.fromRGBO(233, 199, 125, 0.35), spreadRadius: 3),
+                  BoxShadow(
+                      color: Color.fromRGBO(attack ? 40 : 70, attack ? 25 : 45, attack ? 15 : 20, attack ? 0.5 : 0.45),
+                      offset: Offset(0, pressed ? 1 : (attack ? 5 : 4))),
+                ],
+              ),
+              alignment: Alignment.center,
+              child: Transform.scale(
+                  scale: pressed ? 0.88 : 1, child: SpriteIcon(sp, icon, size: w * (attack ? 0.66 : 0.58))),
+            );
+            if (dim) face = ColorFiltered(colorFilter: _dimmed, child: face);
+            return Stack(clipBehavior: Clip.none, children: [
+              Positioned.fill(child: face),
+              if (count != null)
+                Positioned(
+                  right: -w * 0.06,
+                  bottom: -w * 0.06,
+                  child: Container(
+                    constraints: BoxConstraints(minWidth: clampd(11, 3 * cq, 15) * 1.5),
+                    height: clampd(11, 3 * cq, 15) * 1.5,
+                    padding: EdgeInsets.symmetric(horizontal: clampd(11, 3 * cq, 15) * 0.3),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF5A3A1E),
+                      border: Border.all(color: const Color(0xFFE9C77D), width: 2),
+                      borderRadius: BorderRadius.circular(99),
+                    ),
+                    alignment: Alignment.center,
+                    child: Text('$count', style: display(clampd(11, 3 * cq, 15), color: kCream, height: 1)),
+                  ),
+                ),
+            ]);
+          },
+        ),
+      );
+    }
+
+    return Stack(clipBehavior: Clip.none, children: [
+      if (label.isNotEmpty)
+        Positioned(
+          right: 0,
+          bottom: size * 0.78,
+          child: _ActBtn(
+            onPress: () => game.queueAction('interact'),
+            builder: (pressed) {
+              final fs = clampd(13, 3.8 * cq, 17);
+              final ok = game.state.targetOk;
+              return ConstrainedBox(
+                constraints: BoxConstraints(minHeight: 44, maxWidth: math.min(frameWidth * 0.7, 320)),
+                child: Container(
+                  padding: EdgeInsets.fromLTRB(fs * 0.4, fs * 0.3, fs * 0.9, fs * 0.3),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(999),
+                    border: Border.all(color: kWoodLine, width: 2),
+                    gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: ok
+                            ? const [Color(0xFFFDF4E1), Color(0xFFEAD39F)]
+                            : const [Color(0xFFE9DFCC), Color(0xFFCDBF9F)]),
+                    boxShadow: [
+                      BoxShadow(color: const Color.fromRGBO(70, 45, 20, 0.45), offset: Offset(0, pressed ? 1 : 4))
+                    ],
+                  ),
+                  child: Row(mainAxisSize: MainAxisSize.min, children: [
+                    Transform.scale(scale: pressed ? 0.88 : 1, child: SpriteIcon(sp, 'interact', size: fs * 1.7)),
+                    SizedBox(width: fs * 0.3),
+                    Flexible(
+                      child: Padding(
+                        padding: EdgeInsets.symmetric(horizontal: fs * 0.2),
+                        child: Text(label,
+                            style: display(fs, color: ok ? kInk : const Color(0xFF6F5A44), height: 1.15)),
+                      ),
+                    ),
+                  ]),
+                ),
+              );
+            },
+          ),
+        ),
+      btn('attack', 'attack', 0.40, 0.03, 0.03, attack: true),
+      btn('dodge', 'dodge', 0.23, 0.48, 0.05, dim: p.dodgeCd > 0),
+      btn('skill', 'skill', 0.23, 0.44, 0.36, count: p.charges),
+      btn('jump', 'jump', 0.23, 0.14, 0.50),
+      btn('heal', 'dew', 0.23, 0.76, 0.31, count: p.dew, dim: p.dew <= 0),
+    ]);
+  }
+}
+
+class _ActBtn extends StatefulWidget {
+  final VoidCallback onPress;
+  final Widget Function(bool pressed) builder;
+  const _ActBtn({required this.onPress, required this.builder});
+  @override
+  State<_ActBtn> createState() => _ActBtnState();
+}
+
+class _ActBtnState extends State<_ActBtn> {
+  bool _pressed = false;
+  @override
+  Widget build(BuildContext context) => Listener(
+        behavior: HitTestBehavior.opaque,
+        onPointerDown: (_) {
+          setState(() => _pressed = true);
+          widget.onPress();
+        },
+        onPointerUp: (_) => setState(() => _pressed = false),
+        onPointerCancel: (_) => setState(() => _pressed = false),
+        child: widget.builder(_pressed),
+      );
+}
+
+// ---------- overlay screens ----------
+class _Overlay extends StatelessWidget {
+  final Game game;
+  final Size frame;
+  final EdgeInsets safe;
+  const _Overlay({required this.game, required this.frame, required this.safe});
+
+  double get cq => math.min(frame.width, frame.height) / 100;
+  Sprites get sp => game.sprites;
+  GameState get st => game.state;
+
+  void act(String a, [dynamic arg]) => game.uiAction(a, arg);
+
+  @override
+  Widget build(BuildContext context) {
+    final screen = st.screen;
+    Widget content;
+    String cls = '';
+    if (game.confirmDeleteSlot != null) {
+      content = _confirmDelete(game.confirmDeleteSlot!);
+    } else {
+      switch (screen) {
+        case 'title':
+          content = _title();
+          cls = 'title';
+          break;
+        case 'select':
+          content = _select(st.screenArg as int? ?? st.slot ?? 0, game.selectChoice);
+          cls = 'select';
+          break;
+        case 'pause':
+          content = _pause();
+          break;
+        case 'kuncup':
+          content = _kuncup();
+          break;
+        case 'journal':
+          content = _journal();
+          break;
+        case 'trial':
+          content = _trial();
+          break;
+        case 'dialog':
+          final d = st.dialogQueue.isNotEmpty ? st.dialogQueue.first : null;
+          content = d == null ? const SizedBox.shrink() : _dialog(d.name, d.text);
+          cls = 'dialog';
+          break;
+        case 'evolve':
+          content = _evolve(st.screenArg as int? ?? st.pr.rank);
+          break;
+        case 'dead':
+          content = _dead();
+          break;
+        case 'victory':
+          content = _victory();
+          break;
+        default:
+          content = const SizedBox.shrink();
+      }
+    }
+    final bg = sp.images['TITLE_BG'];
+    final showBg = (cls == 'title' || cls == 'select') && bg != null && game.confirmDeleteSlot == null;
+    return Stack(children: [
+      Positioned.fill(
+        child: showBg
+            ? RawImage(image: bg, fit: BoxFit.cover)
+            : ColoredBox(color: cls == 'dialog' ? const Color.fromRGBO(32, 24, 12, 0.15) : const Color.fromRGBO(32, 24, 12, 0.55)),
+      ),
+      Positioned.fill(
+        child: Padding(
+          padding: EdgeInsets.fromLTRB(safe.left + 12, safe.top + 12, safe.right + 12, safe.bottom + 12),
+          child: Align(alignment: cls == 'dialog' ? Alignment.bottomCenter : Alignment.center, child: content),
+        ),
+      ),
+    ]);
+  }
+
+  // ---- building blocks ----
+  BoxDecoration get _panelDeco => BoxDecoration(
+        gradient: const LinearGradient(
+            begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFFFBF2DE), Color(0xFFEFDCB6)]),
+        border: Border.all(color: kWoodLine, width: 3),
+        borderRadius: BorderRadius.circular(22),
+        boxShadow: const [BoxShadow(color: Color.fromRGBO(60, 38, 18, 0.45), offset: Offset(0, 6))],
+      );
+
+  Widget _panel(List<Widget> children, {double maxW = 380, CrossAxisAlignment align = CrossAxisAlignment.center}) {
+    return ConstrainedBox(
+      constraints: BoxConstraints(maxWidth: maxW),
+      child: Container(
+        padding: EdgeInsets.all(clampd(14, 4 * cq, 24)),
+        decoration: _panelDeco,
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: align,
+            children: [
+              for (int i = 0; i < children.length; i++) ...[
+                if (i > 0) const SizedBox(height: 12),
+                children[i],
+              ]
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _h2(String t) => Text(t, textAlign: TextAlign.center, style: display(clampd(20, 6 * cq, 30)));
+  Widget _p(String t, {Color color = kInkSoft, FontWeight weight = FontWeight.w600, TextAlign align = TextAlign.center}) =>
+      Text(t, textAlign: align, style: body(clampd(14, 3.8 * cq, 17), color: color, weight: weight));
+
+  Widget _btn(String label, String action,
+      {dynamic arg, String kind = '', bool on = false, bool expand = false}) {
+    final big = kind == 'big';
+    final ghost = kind == 'ghost';
+    final danger = kind == 'danger';
+    final toggleOn = kind == 'toggle' && on;
+    List<Color> colors;
+    Color border = kWoodLine;
+    Color text = kInk;
+    if (big) {
+      colors = const [Color(0xFFA9C95A), Color(0xFF6F8A2E)];
+      border = const Color(0xFF4F6420);
+      text = const Color(0xFFFFFBE9);
+    } else if (danger) {
+      colors = const [Color(0xFFF0927A), Color(0xFFC4523A)];
+      border = const Color(0xFF8A3220);
+      text = const Color(0xFFFFF7EA);
+    } else if (toggleOn) {
+      colors = const [Color(0xFFD9EAB0), Color(0xFFA9C95A)];
+    } else {
+      colors = const [Color(0xFFFDF4E1), Color(0xFFE7CF9C)];
+    }
+    final fs = big ? clampd(16, 4.8 * cq, 22) : clampd(15, 4.2 * cq, 19);
+    final w = GestureDetector(
+      onTap: () => act(action, arg),
+      child: Container(
+        constraints: const BoxConstraints(minHeight: 46),
+        padding: EdgeInsets.symmetric(horizontal: fs * 1.1, vertical: fs * 0.45),
+        decoration: BoxDecoration(
+          gradient: ghost ? null : LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: colors),
+          border: Border.all(color: border, width: 2),
+          borderRadius: BorderRadius.circular(999),
+          boxShadow: ghost ? null : const [BoxShadow(color: Color.fromRGBO(70, 45, 20, 0.4), offset: Offset(0, 3))],
+        ),
+        alignment: Alignment.center,
+        child: Text(label, textAlign: TextAlign.center, style: display(fs, color: text)),
+      ),
+    );
+    return expand ? SizedBox(width: double.infinity, child: w) : w;
+  }
+
+  Widget _row(List<Widget> children) => Wrap(spacing: 12, runSpacing: 12, alignment: WrapAlignment.center, children: children);
+
+  Widget _miniClose(String action, [dynamic arg]) => GestureDetector(
+        onTap: () => act(action, arg),
+        child: Container(
+          width: 44,
+          height: 44,
+          decoration: BoxDecoration(shape: BoxShape.circle, color: kCream, border: Border.all(color: kWoodLine, width: 2)),
+          alignment: Alignment.center,
+          child: CustomPaint(size: const Size(20, 20), painter: _ClosePainter()),
+        ),
+      );
+
+  Widget _head(String title, String closeAction) => Row(children: [
+        Expanded(child: Text(title, style: display(clampd(20, 6 * cq, 30)))),
+        const SizedBox(width: 10),
+        _miniClose(closeAction),
+      ]);
+
+  Widget _autoGrid(double minW, double gap, List<Widget> children) => LayoutBuilder(builder: (context, c) {
+        final cols = math.max(1, ((c.maxWidth + gap) / (minW + gap)).floor());
+        final w = (c.maxWidth - gap * (cols - 1)) / cols;
+        return Wrap(
+          spacing: gap,
+          runSpacing: gap,
+          children: [for (final ch in children) SizedBox(width: w, child: ch)],
+        );
+      });
+
+  // ---- screens ----
+  Widget _title() {
+    final slots = <Widget>[];
+    for (int i = 0; i < 3; i++) {
+      final s = game.save.slots[i];
+      if (s == null) {
+        slots.add(_slotButton(
+          onTap: () => act('newgame', i),
+          leading: SizedBox(
+              width: 52,
+              height: 52,
+              child: Center(child: Text('+', style: display(34, color: kMoss, weight: FontWeight.w600)))),
+          name: 'Main Baru',
+          sub: 'Slot ${i + 1}',
+        ));
+      } else {
+        final fam = familyById(s.family);
+        slots.add(Row(children: [
+          Expanded(
+            child: _slotButton(
+              onTap: () => act('continue', i),
+              leading: portrait(sp, fam, s.form, width: 52, height: 52),
+              name: fam.forms[s.form].name,
+              sub: '${fam.name} · E${s.rank} · ${kAreaNames[s.checkpoint.area] ?? kAreaNames['A01']}',
+            ),
+          ),
+          const SizedBox(width: 8),
+          _miniClose('askdelete', i),
+        ]));
+      }
+    }
+    final logoSize = math.min(math.min(13 * frame.width / 100, 9 * frame.height / 100), 64.0);
+    return ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: 420),
+      child: SingleChildScrollView(
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          _Logo(size: logoSize),
+          SizedBox(height: clampd(12, 4 * cq, 24)),
+          _slotButton(
+            onTap: () => act('opentrial'),
+            leading: const SizedBox(width: 52, height: 52, child: _MoneyIcon(size: 42)),
+            name: 'Mode Uji',
+            sub: 'Coba semua karakter dan area',
+          ),
+          const SizedBox(height: 10),
+          for (int i = 0; i < slots.length; i++) ...[
+            if (i > 0) const SizedBox(height: 10),
+            slots[i],
+          ],
+        ]),
+      ),
+    );
+  }
+
+  Widget _slotButton({required VoidCallback onTap, required Widget leading, required String name, required String sub}) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        constraints: const BoxConstraints(minHeight: 64),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+        decoration: BoxDecoration(
+          gradient: const LinearGradient(
+              begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFFFBF2DE), Color(0xFFECD7AB)]),
+          border: Border.all(color: kWoodLine, width: 2),
+          borderRadius: BorderRadius.circular(18),
+          boxShadow: const [BoxShadow(color: Color.fromRGBO(60, 38, 18, 0.45), offset: Offset(0, 4))],
+        ),
+        child: Row(children: [
+          leading,
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+              Text(name, style: display(clampd(16, 4.6 * cq, 20))),
+              Text(sub, style: body(clampd(12, 3.4 * cq, 15), color: kInkSoft, height: 1.25)),
+            ]),
+          ),
+        ]),
+      ),
+    );
+  }
+
+  Widget _confirmDelete(int i) => _panel([
+        _h2('Hapus Slot ${i + 1}?'),
+        _p('Progres di slot ini hilang.'),
+        _row([_btn('Batal', 'title'), _btn('Hapus', 'delete', arg: i, kind: 'danger')]),
+      ]);
+
+  Widget _select(int slot, String? chosen) {
+    final fam = chosen != null ? familyById(chosen) : null;
+    final cards = <Widget>[
+      for (final f in kFamilies)
+        GestureDetector(
+          onTap: () => act('pickseed', f.id),
+          child: _seedCard(f.color, chosen == f.id, [
+            Expanded(child: FractionallySizedBox(widthFactor: 0.88, child: portrait(sp, f, 0))),
+            Text(f.forms[0].name,
+                textAlign: TextAlign.center, style: body(clampd(10, 2.8 * cq, 13), weight: FontWeight.w800, height: 1.15)),
+          ]),
+        ),
+    ];
+    Widget detail;
+    if (fam != null) {
+      final sincePreview = game.skillPreviewAt == null ? double.infinity : st.time - game.skillPreviewAt!;
+      final previewing = sincePreview < 0.72;
+      detail = Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
+        Expanded(
+            flex: 8,
+            child: _formPreview(fam, 0, previewing ? 'SKILL' : 'IDLE',
+                previewing ? sincePreview : st.time - game.screenOpenedAt, frame.height * 0.3)),
+        const SizedBox(width: 12),
+        Expanded(
+          flex: 12,
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+            Text(fam.forms[0].name, style: display(clampd(20, 6 * cq, 28), height: 1.1)),
+            const SizedBox(height: 6),
+            Text('${fam.name} · ${fam.style}',
+                style: body(clampd(13, 3.6 * cq, 16), color: fam.color, weight: FontWeight.w800, height: 1.3)),
+            const SizedBox(height: 6),
+            Text(fam.forms[0].skill, style: body(clampd(13, 3.6 * cq, 16), color: kInkSoft, height: 1.3)),
+            const SizedBox(height: 6),
+            Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
+              for (int r = 0; r < fam.forms.length; r++)
+                Expanded(
+                    child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 1),
+                        child: portrait(sp, fam, r, height: clampd(26, 8 * cq, 44)))),
+            ]),
+            const SizedBox(height: 6),
+            _row([
+              _btn('Pratinjau', 'previewskill', kind: 'ghost'),
+              _btn('Pilih ${fam.forms[0].name}', 'confirmseed', arg: slot, kind: 'big'),
+            ]),
+          ]),
+        ),
+      ]);
+    } else {
+      detail = Padding(
+        padding: const EdgeInsets.symmetric(vertical: 16),
+        child: Center(
+            child: Text('Pilih bibit jamurmu', style: display(clampd(15, 4.4 * cq, 20), color: kInkSoft))),
+      );
+    }
+    return ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: 560),
+      child: Container(
+        padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(
+          color: const Color.fromRGBO(251, 242, 222, 0.94),
+          border: Border.all(color: kWoodLine, width: 3),
+          borderRadius: BorderRadius.circular(22),
+        ),
+        child: SingleChildScrollView(
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            Row(children: [
+              _miniClose('title'),
+              const SizedBox(width: 10),
+              Text('Pilih Bibit', style: display(clampd(20, 6 * cq, 28))),
+            ]),
+            const SizedBox(height: 10),
+            LayoutBuilder(builder: (context, c) {
+              const gap = 8.0;
+              final w = (c.maxWidth - gap * 4) / 5;
+              return Wrap(spacing: gap, runSpacing: gap, children: [
+                for (final card in cards) SizedBox(width: w, height: w / 0.82, child: card),
+              ]);
+            }),
+            const SizedBox(height: 10),
+            detail,
+          ]),
+        ),
+      ),
+    );
+  }
+
+  Widget _formPreview(Family fam, int rank, String move, double elapsed, double height) {
+    final animation = sp.playerAnim(fam.key, rank, move, useOriginal: false);
+    if (animation == null) return portrait(sp, fam, rank, height: height);
+    return SizedBox(height: height, width: double.infinity,
+        child: CustomPaint(painter: _FormPreview(sp, animation, elapsed)));
+  }
+
+  Widget _seedCard(Color fam, bool on, List<Widget> children) {
+    final mixed = Color.lerp(const Color(0xFFF3E2BF), fam, 0.25)!;
+    return Container(
+      padding: const EdgeInsets.all(4),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: on ? fam : const Color(0xFFB89466), width: 2),
+        gradient: RadialGradient(center: const Alignment(0, -0.2), colors: [const Color(0xFFFFFAF0), mixed]),
+        boxShadow: on ? [BoxShadow(color: fam.withValues(alpha: 0.55), spreadRadius: 3)] : null,
+      ),
+      child: Column(children: children),
+    );
+  }
+
+  Widget _pause() => _panel([
+        _h2('Jeda'),
+        _btn('Lanjut', 'resume', kind: 'big', expand: true),
+        _btn('Kembali ke checkpoint', 'checkpoint', expand: true),
+        _row([
+          _btn('Mode ${st.settings.santai ? 'Santai' : 'Standar'}', 'santai', kind: 'toggle', on: st.settings.santai),
+          _btn('Suara ${st.settings.mute ? 'Mati' : 'Nyala'}', 'mute', kind: 'toggle', on: !st.settings.mute),
+        ]),
+        _btn(st.trial ? 'Keluar Mode Uji' : 'Keluar ke judul', 'totitle', kind: 'ghost', expand: true),
+      ]);
+
+  Widget _trial() {
+    final showAreas = st.screenArg == 'areas';
+    final fam = familyById(st.pr.family);
+    return _panel([
+      _head('Mode Uji', 'resume'),
+      _row([
+        _btn('Karakter', 'trialtab', arg: 'characters', kind: 'toggle', on: !showAreas),
+        _btn('Area', 'trialtab', arg: 'areas', kind: 'toggle', on: showAreas),
+        _btn('Keluar Mode Uji', 'leavetrial', kind: 'ghost'),
+      ]),
+      if (showAreas) ...[
+        _p('Pilih area untuk langsung masuk.'),
+        _autoGrid(141, 8, [
+          for (final area in kAreaNames.entries)
+            _btn('${area.key} · ${area.value}${kAreas.containsKey(area.key) ? '' : '\nPratinjau'}', 'trialarea',
+                arg: area.key, kind: 'toggle', on: st.area == area.key, expand: true),
+        ]),
+      ] else ...[
+        _autoGrid(78, 6, [
+          for (final family in kFamilies)
+            GestureDetector(
+              onTap: () => act('trialfamily', family.id),
+              child: SizedBox(height: 69, child: _seedCard(family.color, fam.id == family.id, [
+                Expanded(child: portrait(sp, family, 0)),
+                Text(family.name.substring(6), style: body(12, weight: FontWeight.w800)),
+              ])),
+            ),
+        ]),
+        _row([
+          for (var rank = 0; rank < fam.forms.length; rank++)
+            _btn('E$rank', 'setform', arg: rank, kind: 'toggle', on: st.pr.form == rank),
+        ]),
+        _p(fam.forms[st.pr.form].name, color: kInk, weight: FontWeight.w800),
+        _btn('Lanjut bermain', 'resume', kind: 'big'),
+      ],
+    ], maxW: 620, align: CrossAxisAlignment.stretch);
+  }
+
+  Widget _kuncup() {
+    final fam = familyById(st.pr.family);
+    final cards = <Widget>[];
+    for (int r = 0; r < fam.forms.length; r++) {
+      final unlocked = r <= st.pr.rank;
+      final on = r == st.pr.form;
+      Widget card = Container(
+        constraints: const BoxConstraints(minHeight: 104),
+        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
+        decoration: BoxDecoration(
+          color: const Color(0xFFFFFAF0),
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: on ? kMoss : const Color(0xFFB89466), width: 2),
+          boxShadow: on ? const [BoxShadow(color: Color.fromRGBO(111, 138, 46, 0.45), spreadRadius: 3)] : null,
+        ),
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          unlocked
+              ? portrait(sp, fam, r, width: double.infinity, height: 56)
+              : SizedBox(height: 56, child: Center(child: SpriteIcon(sp, 'lock', size: 40))),
+          const SizedBox(height: 2),
+          Text('E$r', style: display(12, color: kInkSoft)),
+          Text(unlocked ? fam.forms[r].name : '???',
+              textAlign: TextAlign.center, style: body(12, weight: FontWeight.w800, height: 1.15)),
+        ]),
+      );
+      if (!unlocked) card = Opacity(opacity: 0.5, child: card);
+      cards.add(GestureDetector(onTap: unlocked ? () => act('setform', r) : null, child: card));
+    }
+    final cur = fam.forms[st.pr.form];
+    return _panel([
+      _head('Kuncup Perubahan', 'resume'),
+      _autoGrid(72, 8, cards),
+      Text.rich(
+        TextSpan(children: [
+          TextSpan(text: '${cur.name}:', style: body(clampd(14, 3.8 * cq, 17), color: kInkSoft, weight: FontWeight.w800)),
+          TextSpan(text: ' ${cur.skill}', style: body(clampd(14, 3.8 * cq, 17), color: kInkSoft)),
+        ]),
+        textAlign: TextAlign.start,
+      ),
+    ], maxW: 560, align: CrossAxisAlignment.stretch);
+  }
+
+  Widget _journal() {
+    final pr = st.pr;
+    const ids = ['A01', 'A02', 'A03', 'A04', 'A05', 'A06', 'A07', 'A08', 'A09', 'A10', 'A12', 'A18'];
+    final nodes = <Widget>[];
+    for (final id in ids) {
+      final visited = pr.visited[id] == true;
+      final known = kAreas.containsKey(id);
+      final soon = !visited && !known;
+      final here = st.area == id;
+      Widget n = Container(
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+        decoration: BoxDecoration(
+          color: visited ? const Color(0xFFFFFAF0) : const Color.fromRGBO(255, 250, 240, 0.5),
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: here ? kMoss : const Color(0xFFB89466), width: 2),
+          boxShadow: here ? const [BoxShadow(color: Color.fromRGBO(111, 138, 46, 0.4), spreadRadius: 3)] : null,
+        ),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+          Row(children: [
+            Expanded(child: Text(id, style: display(12, color: kInkSoft))),
+            if (pr.checkpoint.area == id)
+              SpriteIcon(sp, 'checkpoint', sheet: 'REGIONAL_ICONS', size: 17),
+            if (here) SpriteIcon(sp, 'location', sheet: 'REGIONAL_ICONS', size: 17),
+          ]),
+          Text(kAreaNames[id]!, style: body(13, weight: FontWeight.w800, height: 1.15)),
+        ]),
+      );
+      if (!visited) n = CustomPaint(foregroundPainter: _DashedBorder(here ? kMoss : const Color(0xFFB89466)), child: n);
+      if (soon) n = Opacity(opacity: 0.55, child: n);
+      nodes.add(n);
+    }
+    final fs = clampd(13, 3.6 * cq, 16);
+    TextSpan b(String t) => TextSpan(text: t, style: body(fs, weight: FontWeight.w800));
+    TextSpan n(String t) => TextSpan(text: t, style: body(fs));
+    return _panel([
+      _head('Peta & Jurnal', 'resume'),
+      _autoGrid(96, 6, nodes),
+      Wrap(alignment: WrapAlignment.center, spacing: 14, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
+        Row(mainAxisSize: MainAxisSize.min, children: [
+          SpriteIcon(sp, 'serbuk', sheet: 'OBJECTS_B', size: fs * 1.4),
+          const SizedBox(width: 4),
+          Text.rich(TextSpan(children: [b('${pr.serbuk}'), n(' Serbuk')])),
+        ]),
+        Text.rich(TextSpan(children: [n('Peti '), b('${pr.chests.length}'), n('/40')])),
+        Text.rich(TextSpan(children: [n('Cap '), b('${pr.caps.length}'), n('/3')])),
+        Text.rich(TextSpan(children: [n('Wujud '), b('E${pr.rank}')])),
+      ]),
+      _p(st.goal, color: kInk, weight: FontWeight.w800),
+    ], maxW: 560, align: CrossAxisAlignment.stretch);
+  }
+
+  Widget _dialog(String name, String text) {
+    return GestureDetector(
+      onTap: () => act('next'),
+      child: Padding(
+        padding: EdgeInsets.only(bottom: clampd(0, 20 * frame.height / 100, 220)),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 560),
+          child: Container(
+            width: double.infinity,
+            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+            decoration: _panelDeco.copyWith(borderRadius: BorderRadius.circular(20)),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+              Text(name, style: display(clampd(15, 4.4 * cq, 20), color: kMoss)),
+              const SizedBox(height: 6),
+              Text(text, style: body(clampd(15, 4.2 * cq, 19))),
+              const SizedBox(height: 6),
+              Align(alignment: Alignment.centerRight, child: Text('Ketuk untuk lanjut', style: body(12, color: kInkSoft))),
+            ]),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _evolve(int rank) {
+    final fam = familyById(st.pr.family);
+    final f = fam.forms[rank];
+    return _panel([
+      _kicker('Wujud baru terbuka · E$rank'),
+      _Pop(
+        key: ValueKey('evo$rank'),
+        child: ConstrainedBox(
+          constraints: BoxConstraints(maxWidth: 220, maxHeight: frame.height * 0.34),
+          child: _formPreview(fam, rank, 'EVOLVE', st.time - game.screenOpenedAt, frame.height * 0.34),
+        ),
+      ),
+      _h2(f.name),
+      _p(f.skill),
+      _p('HP maks ${100 + rank * 10}', color: kInk, weight: FontWeight.w800),
+      _row([_btn('Nanti', 'evolater', kind: 'ghost'), _btn('Pakai sekarang', 'evonow', arg: rank, kind: 'big')]),
+    ]);
+  }
+
+  Widget _kicker(String t) => Text(t.toUpperCase(),
+      textAlign: TextAlign.center, style: body(12, color: kMoss, weight: FontWeight.w800).copyWith(letterSpacing: 0.72));
+
+  Widget _dead() => _panel([
+        _h2('Kamu layu…'),
+        _p('Kembali ke checkpoint dengan HP penuh.'),
+        _btn('Coba lagi', 'respawn', kind: 'big', expand: true),
+      ]);
+
+  Widget _victory() => _panel([
+        _kicker('Cap pertama didapat'),
+        _Pop(key: const ValueKey('cap'), child: SpriteIcon(sp, 'cap_daun', sheet: 'OBJECTS_B', size: 120)),
+        _h2('Cap Daun'),
+        _p('Penjaga Ranting sadar kembali: "Luruh menutup aliran untuk menahan Layu… tapi Layu memakan segelnya dari dalam."'),
+        _p('Lift Kanopi aktif · jalan pulang ke Sarang Tunggul', color: kInk, weight: FontWeight.w800),
+        _btn('Lanjut', 'next', kind: 'big', expand: true),
+      ]);
+}
+
+class _Logo extends StatelessWidget {
+  final double size;
+  const _Logo({required this.size});
+  @override
+  Widget build(BuildContext context) {
+    Widget word(String t, double s, Color fill) {
+      final base = GoogleFonts.fraunces(fontSize: s, fontWeight: FontWeight.w800, height: 1.1);
+      return Stack(children: [
+        Transform.translate(
+          offset: Offset(0, size * 0.06),
+          child: Text(t,
+              style: base.copyWith(
+                  foreground: Paint()
+                    ..style = PaintingStyle.stroke
+                    ..strokeWidth = size * 0.16
+                    ..strokeJoin = StrokeJoin.round
+                    ..color = kInk)),
+        ),
+        Text(t,
+            style: base.copyWith(
+                foreground: Paint()
+                  ..style = PaintingStyle.stroke
+                  ..strokeWidth = size * 0.16
+                  ..strokeJoin = StrokeJoin.round
+                  ..color = kInk)),
+        Text(t, style: base.copyWith(color: fill)),
+      ]);
+    }
+
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: size * 0.2, vertical: size * 0.1),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.baseline,
+        textBaseline: TextBaseline.alphabetic,
+        children: [
+          word('Spore', size, const Color(0xFFFFF4D9)),
+          SizedBox(width: size * 0.25),
+          word('&', size * 0.7, const Color(0xFFE9C77D)),
+          SizedBox(width: size * 0.25),
+          word('Hollow', size, const Color(0xFFFFF4D9)),
+        ],
+      ),
+    );
+  }
+}
+
+/// evo-pop: scale 0.4 → 1.08 → 1 with fade-in over 0.6s.
+class _Pop extends StatelessWidget {
+  final Widget child;
+  const _Pop({super.key, required this.child});
+  @override
+  Widget build(BuildContext context) => TweenAnimationBuilder<double>(
+        tween: Tween(begin: 0, end: 1),
+        duration: const Duration(milliseconds: 600),
+        curve: Curves.easeOut,
+        builder: (context, t, ch) {
+          final scale = t < 0.7 ? 0.4 + (1.08 - 0.4) * (t / 0.7) : 1.08 - 0.08 * ((t - 0.7) / 0.3);
+          final op = t < 0.7 ? t / 0.7 : 1.0;
+          return Opacity(opacity: op.clamp(0.0, 1.0), child: Transform.scale(scale: scale, child: ch));
+        },
+        child: child,
+      );
+}
+
+class _ClosePainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final s = size.width / 24;
+    final p = Paint()
+      ..color = kInk
+      ..strokeWidth = 2.6 * s
+      ..strokeCap = StrokeCap.round
+      ..style = PaintingStyle.stroke;
+    canvas.drawLine(Offset(6 * s, 6 * s), Offset(18 * s, 18 * s), p);
+    canvas.drawLine(Offset(18 * s, 6 * s), Offset(6 * s, 18 * s), p);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+
+class _DashedBorder extends CustomPainter {
+  final Color color;
+  _DashedBorder(this.color);
+  @override
+  void paint(Canvas canvas, Size size) {
+    final rect = RRect.fromRectAndRadius(Offset.zero & size, const Radius.circular(12)).deflate(1);
+    final path = Path()..addRRect(rect);
+    final paint = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2;
+    // Cover the solid border, then draw dashes.
+    canvas.drawPath(
+        path,
+        Paint()
+          ..color = const Color(0xFFF5E6C6)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2.2);
+    for (final m in path.computeMetrics()) {
+      double d = 0;
+      while (d < m.length) {
+        canvas.drawPath(m.extractPath(d, math.min(d + 6, m.length)), paint);
+        d += 10;
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _DashedBorder old) => old.color != color;
+}
+
